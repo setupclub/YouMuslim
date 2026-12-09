@@ -1,0 +1,42 @@
+<!--
+  You Muslim — AndroidManifest ADDITIONS.
+  After `npx cap add android`, merge these into
+  android/app/src/main/AndroidManifest.xml :
+  - the <uses-permission> lines just inside <manifest>
+  - the <service> / <receiver> just inside <application>
+  Then create the Kotlin classes from src/native/android/ in
+  android/app/src/main/java/com/youmuslim/app/
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Exact GPS location (prayer times, Ramadan calendar, Qibla) -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <!-- Adhan notifications / alarms -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+
+    <application>
+        <!-- Plays adhan.mp3 on the speaker for exactly 20 s, then stops -->
+        <service
+            android:name=".AdhanService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
+        <!-- Re-schedules the day's Adhan alarms after a reboot -->
+        <receiver
+            android:name=".BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

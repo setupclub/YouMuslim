@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  You Muslim — iOS Info.plist ADDITIONS.
+  After `npx cap add ios`, add these keys to ios/App/App/Info.plist
+  (or set them in Xcode > App target > Info). Capacitor's Geolocation and
+  the compass (DeviceOrientation in the WebView) need the location and
+  motion descriptions, otherwise iOS kills the app on first use.
+-->
+<plist version="1.0">
+<dict>
+    <!-- Exact GPS location: prayer times, Ramadan calendar, Qibla -->
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>You Muslim uses your location to show exact prayer times and the Ramadan fasting calendar for where you are, and to point the Qibla line correctly.</string>
+
+    <!-- Only needed if you enable background location refresh; the app works with When-In-Use alone -->
+    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+    <string>You Muslim uses your location in the background only to keep prayer times and Adhan alerts correct when you travel to a new place.</string>
+
+    <!-- Compass / device orientation for the Qibla line -->
+    <key>NSMotionUsageDescription</key>
+    <string>You Muslim uses motion and compass data so the gold Qibla line turns as you turn your phone and always points toward the Kaaba.</string>
+
+    <!-- Background audio mode: lets a started Adhan finish / be stopped cleanly.
+         Note: iOS still caps NOTIFICATION sounds at ~30 s — see README. -->
+    <key>UIBackgroundModes</key>
+    <array>
+        <string>audio</string>
+        <string>fetch</string>
+    </array>
+</dict>
+</plist>
