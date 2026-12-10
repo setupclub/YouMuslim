@@ -4,15 +4,35 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="light dark" />
-    <!-- Empty inline icon: stops the browser fetching /favicon.ico, which
-         lives outside the space's routes and fails auth. -->
+    <meta name="theme-color" content="#0a3c2d" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <link rel="icon" href="data:," />
-    <title>Muslim Pro Mobile App</title>
-    
-  <link rel="stylesheet" crossorigin href="./assets/index-4fd4atyc.css"><script type="module" crossorigin src="./assets/index-tkw8gvsb.js"></script></head>
+    <title>YouMuslim</title>
+    <style>
+      #ym-boot-splash {
+        position: fixed; inset: 0; z-index: 9999;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+        background: radial-gradient(circle at 50% 38%, #145c44 0%, #093326 55%, #041912 100%);
+        color: #f7faf8; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        transition: opacity 0.3s ease;
+      }
+      #ym-boot-splash svg { width: 72px; height: 72px; filter: drop-shadow(0 8px 22px rgba(233,198,114,0.38)); }
+      #ym-boot-splash .ym-wordmark { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+      #ym-boot-splash .ym-wordmark .w-you { color: #f7faf8; }
+      #ym-boot-splash .ym-wordmark .w-muslim { color: #e9c672; }
+    </style>
+    <link rel="stylesheet" crossorigin href="./assets/index-4fd4atyc.css">
+    <script type="module" crossorigin src="./assets/index-tkw8gvsb.js"></script>
+  </head>
   <body>
-    <div
-      data-generated-space-root=""
-    ></div>
+    <div id="ym-boot-splash" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M38.5 48.5A19.5 19.5 0 0 1 24.5 13.5a19.5 19.5 0 1 0 25 25 19.3 19.3 0 0 1-11 10Z" fill="#E9C672"/>
+        <path d="M44 15l2.3 5.3 5.3 2.3-5.3 2.3L44 30.2l-2.3-5.3-5.3-2.3 5.3-2.3L44 15Z" fill="#F7FAF8"/>
+      </svg>
+      <div class="ym-wordmark"><span class="w-you">You</span><span class="w-muslim">Muslim</span></div>
+    </div>
+    <div data-generated-space-root=""></div>
   </body>
 </html>

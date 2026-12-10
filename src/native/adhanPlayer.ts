@@ -1,5 +1,5 @@
 /**
- * Foreground Adhan playback: play on the speaker for EXACTLY 20 seconds,
+ * Foreground Adhan playback: play on the speaker for EXACTLY 15 seconds,
  * then stop. Used while the app is in the foreground, and as the same
  * 20-second contract the native layers implement (see native/android and
  * native/ios): Android's AdhanService uses MediaPlayer + a 20 s stop timer;
@@ -10,7 +10,7 @@
  * hardwareKeys.ts and the MainActivity.kt / Swift snippets.
  */
 
-export const ADHAN_DURATION_MS = 20_000;
+export const ADHAN_DURATION_MS = 15_000;
 export const ADHAN_SRC = 'assets/adhan.mp3'; // web asset; native copies live in res/raw + the iOS bundle
 
 let audio: HTMLAudioElement | null = null;
@@ -31,7 +31,7 @@ function emit() {
   for (const fn of listeners) fn(playing);
 }
 
-/** Start the Adhan. It stops itself after exactly 20 seconds. */
+/** Start the Adhan. It stops itself after exactly 15 seconds. */
 export function playAdhan20s(src: string = ADHAN_SRC): void {
   stopAdhan(); // reset any previous playback / timer
   audio = new Audio(src);

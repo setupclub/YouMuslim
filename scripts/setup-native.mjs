@@ -43,7 +43,28 @@ function setupAndroid() {
     path.join(androidDir, 'app/src/main/res/raw/adhan.mp3')
   );
 
-  // 3. Merge AndroidManifest.additions.xml into AndroidManifest.xml
+  // 3. Install custom Emerald & Gold You Muslim launcher icons
+  const densities = ['mdpi', 'hdpi', 'xhdpi', 'xxhdpi', 'xxxhdpi'];
+  for (const d of densities) {
+    const srcDir = path.join(root, 'assets/icons/android', `mipmap-${d}`);
+    const dstDir = path.join(androidDir, 'app/src/main/res', `mipmap-${d}`);
+    if (fs.existsSync(srcDir)) {
+      for (const f of ['ic_launcher.png', 'ic_launcher_round.png', 'ic_launcher_foreground.png']) {
+        const s = path.join(srcDir, f);
+        if (fs.existsSync(s)) copyFile(s, path.join(dstDir, f));
+      }
+    }
+  }
+  const bgColorXml = path.join(androidDir, 'app/src/main/res/values/ic_launcher_background.xml');
+  ensureDir(path.dirname(bgColorXml));
+  fs.writeFileSync(
+    bgColorXml,
+    '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#0A3B2E</color>\n</resources>\n',
+    'utf8'
+  );
+  console.log('Installed custom You Muslim Android launcher icons.');
+
+  // 4. Merge AndroidManifest.additions.xml into AndroidManifest.xml
   const manifestPath = path.join(androidDir, 'app/src/main/AndroidManifest.xml');
   const additionsPath = path.join(root, 'src/native/android/AndroidManifest.additions.xml');
 
@@ -108,7 +129,14 @@ function setupIos() {
     path.join(iosAppDir, 'adhan.caf')
   );
 
-  // 2. Merge Info.plist.additions.plist into ios/App/App/Info.plist
+  // 2. Install custom You Muslim iOS AppIcon
+  const iosIconSrc = path.join(root, 'assets/icons/ios/AppIcon-512@2x.png');
+  const iosIconDir = path.join(iosAppDir, 'Assets.xcassets/AppIcon.appiconset');
+  if (fs.existsSync(iosIconSrc) && fs.existsSync(iosIconDir)) {
+    copyFile(iosIconSrc, path.join(iosIconDir, 'AppIcon-512@2x.png'));
+  }
+
+  // 3. Merge Info.plist.additions.plist into ios/App/App/Info.plist
   const plistPath = path.join(iosAppDir, 'Info.plist');
   const additionsPath = path.join(root, 'src/native/ios/Info.plist.additions.plist');
 
@@ -141,7 +169,7 @@ function setupIos() {
     }
   }
 
-  // 3. Register files in project.pbxproj if not using Xcode synchronized root groups
+  // 4. Register files in project.pbxproj if not using Xcode synchronized root groups
   const pbxPath = path.join(root, 'ios/App/App.xcodeproj/project.pbxproj');
   if (fs.existsSync(pbxPath)) {
     let pbx = fs.readFileSync(pbxPath, 'utf8');

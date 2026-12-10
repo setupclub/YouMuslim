@@ -15,10 +15,10 @@ import android.os.Looper
 import android.os.PowerManager
 
 /**
- * You Muslim — Adhan playback service (Android).
+ * YouMuslim — Adhan playback service (Android).
  *
  * Contract: play res/raw/adhan.mp3 through the SPEAKER at alarm/music
- * volume for EXACTLY 20 seconds, then stop and release everything.
+ * volume for EXACTLY 15 seconds, then stop and release everything.
  * A single hardware-key press (handled in MainActivity.onKeyDown, and by
  * stopping this service) ends playback immediately.
  *
@@ -51,7 +51,7 @@ class AdhanService : Service() {
         isPlaying = true
         wakeLock = (getSystemService(Context.POWER_SERVICE) as PowerManager)
             .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "youmuslim:adhan")
-            .apply { acquire(30_000) } // a little longer than the 20 s playback
+            .apply { acquire(25_000) } // a little longer than the 15 s playback
 
         player = MediaPlayer().apply {
             setAudioAttributes(
@@ -98,7 +98,7 @@ class AdhanService : Service() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             manager.createNotificationChannel(
                 NotificationChannel(CHANNEL_ID, "Adhan", NotificationManager.IMPORTANCE_HIGH).apply {
-                    description = "Adhan at prayer time (20 seconds)"
+                    description = "Adhan at prayer time (15 seconds)"
                 },
             )
         }
@@ -108,8 +108,8 @@ class AdhanService : Service() {
             @Suppress("DEPRECATION") Notification.Builder(this)
         }
         return builder
-            .setContentTitle("You Muslim — Adhan")
-            .setContentText("Playing the Adhan (20 seconds). Press volume or power to stop.")
+            .setContentTitle("YouMuslim — Adhan")
+            .setContentText("Playing the Adhan (15 seconds). Press volume or power to stop.")
             .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
             .build()
     }
@@ -117,7 +117,7 @@ class AdhanService : Service() {
     companion object {
         const val ACTION_PLAY = "com.youmuslim.app.ADHAN_PLAY"
         const val ACTION_STOP = "com.youmuslim.app.ADHAN_STOP"
-        const val ADHAN_DURATION_MS = 20_000L
+        const val ADHAN_DURATION_MS = 15_000L
         private const val CHANNEL_ID = "adhan"
         private const val NOTIF_ID = 4201
 

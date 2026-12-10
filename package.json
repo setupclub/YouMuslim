@@ -1,1 +1,28 @@
-{"dependencies":{"@capacitor/android":"^9.1.1","@capacitor/core":"^9.1.1","@capacitor/device":"^9.0.2","@capacitor/geolocation":"^9.0.0","@capacitor/ios":"^9.1.1","@capacitor/local-notifications":"^9.0.0","@capacitor/preferences":"^9.0.2"},"description":"You Muslim — prayer times, Qibla, Quran, duas, tasbih and Ramadan calendar (Capacitor wrapper for Android + iOS)","devDependencies":{"@capacitor/cli":"^9.1.1","typescript":"^5.9.0"},"name":"you-muslim","private":true,"scripts":{"build":"echo 'Place the exported web app build into dist/ — see README.md'","cap:android":"npx cap open android","cap:ios":"npx cap open ios","cap:sync":"npx cap sync"},"type":"module","version":"1.0.0"}
+{
+  "name": "youmuslim",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "YouMuslim \u2014 Prayer Times, 15s Auto Adhan, Qibla, Quran, Duas, Prayer Guide & Ramadan Calendar (Android, Huawei & iOS)",
+  "scripts": {
+    "build": "echo 'Web build is already compiled inside dist/'",
+    "setup:android": "npx cap add android && node scripts/setup-native.mjs android && npx cap sync android",
+    "setup:ios": "npx cap add ios && node scripts/setup-native.mjs ios && npx cap sync ios",
+    "cap:sync": "npx cap sync",
+    "cap:android": "npx cap open android",
+    "cap:ios": "npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/device": "^9.0.2",
+    "@capacitor/geolocation": "^9.0.0",
+    "@capacitor/ios": "^9.1.1",
+    "@capacitor/local-notifications": "^9.0.0",
+    "@capacitor/preferences": "^9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.1.1",
+    "typescript": "^5.9.0"
+  }
+}
