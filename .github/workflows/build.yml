@@ -3,6 +3,8 @@ name: Build YouMuslim (Android APK & iOS IPA)
 on:
   push:
     branches: [ main, master ]
+    paths-ignore:
+      - 'content.json'
   workflow_dispatch:
     inputs:
       platform:
