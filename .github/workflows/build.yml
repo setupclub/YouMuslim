@@ -1,4 +1,4 @@
-name: Build You Muslim (Android APK & iOS IPA)
+name: Build YouMuslim (Android APK & iOS IPA)
 
 on:
   push:
@@ -14,6 +14,15 @@ on:
           - both
           - android
           - ios
+      ios_runner:
+        description: 'macOS runner for iOS (use macos-15-intel if macos-latest queue is busy)'
+        required: true
+        default: 'macos-15-intel'
+        type: choice
+        options:
+          - macos-15-intel
+          - macos-latest
+          - macos-15
 
 jobs:
   build-android:
@@ -51,7 +60,7 @@ jobs:
             npx cap add android
           fi
 
-      - name: Merge native Android files & Adhan audio
+      - name: Merge native Android files, icons & Adhan audio
         run: node scripts/setup-native.mjs android
 
       - name: Sync Capacitor Android project
@@ -80,7 +89,7 @@ jobs:
   build-ios:
     name: Build iOS Unsigned IPA
     if: ${{ github.event_name != 'workflow_dispatch' || inputs.platform == 'both' || inputs.platform == 'ios' }}
-    runs-on: macos-latest
+    runs-on: ${{ inputs.ios_runner || 'macos-15-intel' }}
 
     steps:
       - name: Checkout repository
@@ -100,7 +109,7 @@ jobs:
             npx cap add ios
           fi
 
-      - name: Merge native iOS files & Adhan audio
+      - name: Merge native iOS files, icons & Adhan audio
         run: node scripts/setup-native.mjs ios
 
       - name: Sync Capacitor iOS project
