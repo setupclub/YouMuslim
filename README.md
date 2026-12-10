@@ -1,5 +1,7 @@
 # You Muslim — FINAL package: Android (Google) + Huawei (AppGallery) + iOS
 
+> **v13:** admin login, Donate box and daily verse are explained in **ADMIN-GUIDE.md** (it replaces any older admin-login notes below).
+
 Native packaging for the **You Muslim** app — the Muslim Pro–style app
 built and previewed as a web app: prayer times, Qibla, Quran (Surah and
 30 Para), Duas, Tasbih, Prayer Guide, Hijri / Ramadan calendars, a Play

@@ -1,5 +1,7 @@
 # YouMuslim — GitHub Cloud Build Guide (Android APK & iOS IPA)
 
+> **v13:** admin login, Donate box and daily verse are explained in **ADMIN-GUIDE.md** (it replaces any older admin-login notes below).
+
 This package builds both **Android APK** and **iOS Unsigned IPA** automatically on GitHub Actions without installing Android Studio or owning a Mac.
 
 ## What Is Included
@@ -7,7 +9,7 @@ This package builds both **Android APK** and **iOS Unsigned IPA** automatically 
 - **Fixed 7-language switcher** (English, Bangla, Arabic RTL, Hindi, Urdu RTL, Indonesian, Malay)
 - **Automatic client location detection** (native GPS + IP fallback + real city name)
 - **15-second automatic Adhan** at all 5 daily prayer times + **Sound / Silent** toggle pills right beside each prayer time on Home
-- **Password-protected Admin Access** (More -> Manage Content) where only Admin can manually edit/paste banners, custom verses, prayer-time minute offsets, footer notes, and posts
+- **Owner-only Admin Access** (see ADMIN-GUIDE.md); normal users have no login or account
 - **Smooth absolute-North Qibla compass**, **114-Surah & 30-Para Quran with audio recitation**, and **redesigned Prayer Guide**
 
 ## How to Build on GitHub

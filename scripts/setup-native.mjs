@@ -30,7 +30,7 @@ function setupAndroid() {
     console.log('Removed generated MainActivity.java stub');
   }
 
-  for (const ktFile of ['MainActivity.kt', 'AdhanService.kt', 'BootReceiver.kt']) {
+  for (const ktFile of ['MainActivity.kt', 'AdhanService.kt', 'BootReceiver.kt', 'YmNativePlugin.java']) {
     copyFile(
       path.join(root, 'src/native/android', ktFile),
       path.join(javaPkgDir, ktFile)
@@ -83,6 +83,15 @@ function setupAndroid() {
       `    ${missingPerms.join('\n    ')}\n\n    <application`
     );
     console.log(`Added ${missingPerms.length} permission(s) to AndroidManifest.xml`);
+  }
+
+  // Package visibility for the text-to-speech engine
+  const ttsIntent = additions.match(/<queries>\s*(<intent>[\s\S]*?TTS_SERVICE[\s\S]*?<\/intent>)\s*<\/queries>/);
+  if (ttsIntent && !manifest.includes('android.intent.action.TTS_SERVICE')) {
+    manifest = manifest.includes('<queries>')
+      ? manifest.replace('<queries>', `<queries>\n        ${ttsIntent[1]}`)
+      : manifest.replace(/<application\b/, `<queries>\n        ${ttsIntent[1]}\n    </queries>\n\n    <application`);
+    console.log('Added text-to-speech query to AndroidManifest.xml');
   }
 
   const appBlockMatch = additions.match(/<application[^>]*>([\s\S]*?)<\/application>/);

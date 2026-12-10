@@ -1,0 +1,81 @@
+// You Muslim — store product flavors (Google Play vs Huawei AppGallery)
+// =====================================================================
+// Merge the snippets below into the generated Android project. They are
+// snippets to merge, in the same style as the other files in this package
+// (src/native/android/*) — they are NOT a standalone Gradle build.
+//
+// 1) Project-level android/build.gradle — buildscript dependencies, so the
+//    AGConnect plugin is on the classpath (needed by the huawei flavor):
+//
+//    buildscript {
+//        repositories {
+//            google()
+//            mavenCentral()
+//            // Huawei Maven repo (also needed at project level, see step 2)
+//            maven { url 'https://developer.huawei.com/repo/' }
+//        }
+//        dependencies {
+//            // ... existing Android Gradle Plugin classpath ...
+//            classpath 'com.huawei.agconnect:agcp:1.9.1.301'
+//        }
+//    }
+//
+//    allprojects {
+//        repositories {
+//            google()
+//            mavenCentral()
+//            maven { url 'https://developer.huawei.com/repo/' }
+//        }
+//    }
+//
+// 2) App-level android/app/build.gradle — the flavors themselves:
+//
+//    android {
+//        // ... existing config ...
+//        flavorDimensions "store"
+//        productFlavors {
+//            google {
+//                dimension "store"
+//                // Default store flavor: Google Play / direct APK.
+//                // No store SDK is applied.
+//            }
+//            huawei {
+//                dimension "store"
+//                // AppGallery flavor. The AGConnect plugin (applied at the
+//                // bottom of this file, see step 3) reads
+//                // android/app/agconnect-services.json — the REAL file
+//                // downloaded from your own AppGallery Connect account.
+//                // A template ships in this package as
+//                // huawei/agconnect-services.json.placeholder; never ship
+//                // the placeholder itself.
+//            }
+//        }
+//    }
+//
+// 3) Bottom of android/app/build.gradle — apply AGConnect ONLY for the
+//    huawei flavor, so the google flavor never depends on HMS/AGConnect:
+//
+//    // Applies the AGConnect plugin when the huawei variant is built.
+//    // (Variant-aware application keeps the google flavor GMS/HMS-free
+//    //  of store SDKs; if your AGP version cannot do variant-aware
+//    //  plugin application, apply the plugin unconditionally —
+//    //  'com.huawei.agconnect' is harmless for the google flavor as
+//    //  long as agconnect-services.json is present.)
+//    android.applicationVariants.all { variant ->
+//        if (variant.flavorName == "huawei") {
+//            apply plugin: 'com.huawei.agconnect'
+//        }
+//    }
+//
+// Build commands (from android/):
+//   ./gradlew assembleGoogleDebug     // Google debug APK (phone testing)
+//   ./gradlew assembleGoogleRelease   // Google release APK
+//   ./gradlew bundleGoogleRelease     // Google Play AAB
+//   ./gradlew assembleHuaweiRelease   // Huawei release APK
+//   ./gradlew bundleHuaweiRelease     // Huawei AppGallery AAB
+//
+// Outputs land under android/app/build/outputs/ (apk/ and bundle/),
+// in per-flavor subfolders (googleDebug, huaweiRelease, ...).
+// Both flavors use the SAME package name (com.youmuslim.app) and must
+// be signed with the SAME keystore so a user can update across stores
+// where the stores allow it.

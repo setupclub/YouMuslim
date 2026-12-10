@@ -16,6 +16,8 @@ class MainActivity : BridgeActivity() {
 
     @Suppress("DEPRECATION")
     override fun onCreate(savedInstanceState: Bundle?) {
+        // text-to-speech and compass correction used by the web app
+        registerPlugin(YmNativePlugin::class.java)
         super.onCreate(savedInstanceState)
 
         try {
