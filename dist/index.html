@@ -2,18 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>YouMuslim — Islamic Lifestyle App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#0a3b2e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>YouMuslim</title>
 
-  <!-- Google Fonts: Plus Jakarta Sans, Noto Sans Bengali, Amiri -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Lucide Icons CDN -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
@@ -35,13 +34,12 @@
       --gold-soft: #f7eed6;
       --word-you: #0b4a38;
       --word-muslim: #b88c32;
-      --nav-bg: rgba(255, 255, 255, 0.86);
+      --nav-bg: rgba(255, 255, 255, 0.88);
       --shadow-card: 0 2px 8px rgba(10, 42, 32, 0.04), 0 10px 24px -12px rgba(10, 42, 32, 0.09);
       --shadow-float: 0 10px 30px -10px rgba(6, 35, 27, 0.22);
       --radius-card: 22px;
     }
 
-    /* Obsidian-Emerald Dark Mode */
     [data-mode="dark"] {
       --bg-top: #07100d;
       --bg-bottom: #040907;
@@ -60,73 +58,39 @@
       --gold-soft: rgba(233, 198, 114, 0.16);
       --word-you: #5cd4a6;
       --word-muslim: #e9c672;
-      --nav-bg: rgba(16, 32, 26, 0.88);
+      --nav-bg: rgba(16, 32, 26, 0.90);
       --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.34);
       --shadow-float: 0 14px 36px -10px rgba(0, 0, 0, 0.65);
     }
 
-    /* Theme Palettes */
     [data-palette="ocean"] {
-      --bg-top: #f2f7f9;
-      --bg-bottom: #e3eff3;
-      --surface-alt: #e8f2f5;
-      --accent: #0b4a5e;
-      --accent-mid: #126982;
-      --accent-deep: #052633;
-      --accent-soft: #dcf0f5;
+      --bg-top: #f2f7f9; --bg-bottom: #e3eff3; --surface-alt: #e8f2f5;
+      --accent: #0b4a5e; --accent-mid: #126982; --accent-deep: #052633; --accent-soft: #dcf0f5;
       --border: rgba(11, 74, 94, 0.10);
     }
     [data-mode="dark"][data-palette="ocean"] {
-      --bg-top: #061014;
-      --bg-bottom: #03080a;
-      --surface: #0d1f26;
-      --surface-alt: #132c36;
-      --accent: #68d0e3;
-      --accent-mid: #16657c;
-      --accent-deep: #051c24;
-      --accent-soft: #11303b;
+      --bg-top: #061014; --bg-bottom: #03080a; --surface: #0d1f26; --surface-alt: #132c36;
+      --accent: #68d0e3; --accent-mid: #16657c; --accent-deep: #051c24; --accent-soft: #11303b;
     }
 
     [data-palette="royal"] {
-      --bg-top: #faf5f5;
-      --bg-bottom: #f2e8e8;
-      --surface-alt: #f5ebeb;
-      --accent: #6b1d2b;
-      --accent-mid: #8f2d3e;
-      --accent-deep: #3d0d16;
-      --accent-soft: #f7e4e7;
+      --bg-top: #faf5f5; --bg-bottom: #f2e8e8; --surface-alt: #f5ebeb;
+      --accent: #6b1d2b; --accent-mid: #8f2d3e; --accent-deep: #3d0d16; --accent-soft: #f7e4e7;
       --border: rgba(107, 29, 43, 0.10);
     }
     [data-mode="dark"][data-palette="royal"] {
-      --bg-top: #14080b;
-      --bg-bottom: #0b0406;
-      --surface: #231116;
-      --surface-alt: #30171f;
-      --accent: #f09aa5;
-      --accent-mid: #7d2534;
-      --accent-deep: #24070d;
-      --accent-soft: #381922;
+      --bg-top: #14080b; --bg-bottom: #0b0406; --surface: #231116; --surface-alt: #30171f;
+      --accent: #f09aa5; --accent-mid: #7d2534; --accent-deep: #24070d; --accent-soft: #381922;
     }
 
     [data-palette="desert"] {
-      --bg-top: #f9f6ef;
-      --bg-bottom: #f0e8d7;
-      --surface-alt: #f4ecdc;
-      --accent: #7a4b14;
-      --accent-mid: #9c6422;
-      --accent-deep: #422607;
-      --accent-soft: #f5ead4;
+      --bg-top: #f9f6ef; --bg-bottom: #f0e8d7; --surface-alt: #f4ecdc;
+      --accent: #7a4b14; --accent-mid: #9c6422; --accent-deep: #422607; --accent-soft: #f5ead4;
       --border: rgba(122, 75, 20, 0.11);
     }
     [data-mode="dark"][data-palette="desert"] {
-      --bg-top: #140f07;
-      --bg-bottom: #0b0804;
-      --surface: #241b0e;
-      --surface-alt: #332614;
-      --accent: #edb86d;
-      --accent-mid: #87551a;
-      --accent-deep: #241504;
-      --accent-soft: #382913;
+      --bg-top: #140f07; --bg-bottom: #0b0804; --surface: #241b0e; --surface-alt: #332614;
+      --accent: #edb86d; --accent-mid: #87551a; --accent-deep: #241504; --accent-soft: #382913;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -136,21 +100,17 @@
       padding: 0;
       min-height: 100%;
       font-family: 'Plus Jakarta Sans', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
-      background: #dce5e1;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
       color: var(--text);
-    }
-
-    body.dark-outer {
-      background: #030706;
+      overscroll-behavior-y: none;
     }
 
     .font-arabic { font-family: 'Amiri', 'Traditional Arabic', serif; }
     .font-bn { font-family: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif; }
 
-    /* Sleek Mobile Frame centered on desktop, full-bleed on mobile */
     .app-frame {
       width: 100%;
-      max-width: 430px;
+      max-width: 520px;
       min-height: 100dvh;
       margin: 0 auto;
       background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
@@ -158,12 +118,16 @@
       position: relative;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 0 0 1px rgba(12, 58, 44, 0.08), 0 24px 70px rgba(4, 24, 18, 0.22);
       overflow-x: hidden;
     }
 
-    @media (max-width: 480px) {
-      .app-frame { max-width: 100%; box-shadow: none; }
+    .ym-main-pad {
+      padding-top: max(1.85rem, calc(env(safe-area-inset-top, 0px) + 0.95rem));
+      padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    .ym-nav-wrap {
+      bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
     }
 
     .card {
@@ -250,7 +214,6 @@
       cursor: pointer;
     }
 
-    /* Splash Curtain */
     #splash {
       position: fixed;
       inset: 0;
@@ -262,17 +225,12 @@
       background: linear-gradient(160deg, #0e523e 0%, #072d22 60%, #041913 100%);
       transition: opacity 0.45s ease, visibility 0.45s ease;
     }
-    #splash.hide {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
+    #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
 
-    /* Toast */
     #toast {
       position: fixed;
       left: 50%;
-      bottom: 92px;
+      bottom: calc(92px + env(safe-area-inset-bottom, 0px));
       transform: translateX(-50%) translateY(16px);
       opacity: 0;
       pointer-events: none;
@@ -281,10 +239,7 @@
       max-width: 380px;
       width: calc(100% - 32px);
     }
-    #toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
@@ -311,10 +266,10 @@
 
   <script>
     /* =========================================================================
-       YOUMUSLIM — COMPLETE STANDALONE INTERACTIVE MOBILE APP
+       YOUMUSLIM — PRODUCTION APP (ANDROID APK, HUAWEI & iOS)
        ========================================================================= */
 
-    const STORAGE_KEY = 'youMuslimAppV3State';
+    const STORAGE_KEY = 'youMuslimProductionStateV1';
     const ADHAN_DURATION_SEC = 15;
     const FIVE_WAQT = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
 
@@ -328,40 +283,34 @@
     const GH_API_FILE = `${GH_API_REPO}/contents/${GH_FILE}`;
 
     const DEFAULT_STATE = {
-      tab: 'home',            // home | quran | qibla | duas | play | more
-      moreView: 'menu',       // menu | guide | tasbih | ramadan | calendar | names | bookmarks | settings | contact | admin
-      mode: 'light',          // light | dark
-      palette: 'emerald',     // emerald | ocean | royal | desert
-      language: 'en',         // en | bn | ar | hi | ur | id | ms
-      calcMethod: 3,          // Muslim World League
-      locationMode: 'coords', // coords | city
+      tab: 'home',
+      moreView: 'menu',
+      mode: 'light',
+      palette: 'emerald',
+      language: 'en',
+      calcMethod: 3,
+      locationMode: 'coords',
       city: 'Detecting…',
       country: '',
-      lat: 40.4168,
-      lng: -3.7038,
+      lat: 21.4225,
+      lng: 39.8262,
       locationLabel: 'Detecting location…',
       locationSource: 'auto',
       adhanEnabled: true,
-      adhanVolume: 85,
+      adhanVolume: 90,
       adhanPrayers: { Fajr: true, Dhuhr: true, Asr: true, Maghrib: true, Isha: true },
-      prayedMap: {},          // { 'YYYY-MM-DD': ['Fajr', ...] }
-      bookmarks: [
-        { surah: 1, ayah: 1, surahName: 'Al-Fatihah' },
-        { surah: 94, ayah: 6, surahName: 'Ash-Sharh' }
-      ],
+      prayedMap: {},
+      bookmarks: [],
       tasbih: {
         dhikrIdx: 0,
         target: 33,
         count: 0,
         rounds: 0,
-        history: [
-          { dhikr: 'SubhanAllah', count: 33, date: 'Today' },
-          { dhikr: 'Alhamdulillah', count: 33, date: 'Today' }
-        ]
+        history: []
       },
       admin: {
         loggedIn: false,
-        ownerToken: '',       // GitHub Fine-Grained Token (owner device only)
+        ownerToken: '',
         remoteUpdatedAt: '',
         pinnedBanner: { enabled: false, title: '', message: '' },
         customVerse: { enabled: false, arabic: '', pronBn: '', meaningBn: '', meaningEn: '', ref: '' },
@@ -375,7 +324,7 @@
         },
         adjustments: { Fajr: 0, Dhuhr: 0, Asr: 0, Maghrib: 0, Isha: 0 },
         customFooter: '',
-        posts: []             // { id, kind, title, arabic, body, published, createdAt }
+        posts: []
       }
     };
 
@@ -405,7 +354,6 @@
     }
 
     let state = loadState();
-
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
     }
@@ -425,6 +373,7 @@
       audioPlayingId: null,
       qiblaHeading: 0,
       qiblaLive: false,
+      qiblaHasAbs: false,
       duaCat: 'morning',
       speechState: 'idle',
       speechLabel: '',
@@ -442,6 +391,7 @@
       adhanFiredToday: new Set(),
       adminTab: 'manual',
       adminError: '',
+      adminBusy: false,
       adminEditingPostId: null
     };
 
@@ -460,7 +410,6 @@
       root.setAttribute('data-palette', state.palette);
       root.setAttribute('lang', state.language);
       root.setAttribute('dir', isRTL() ? 'rtl' : 'ltr');
-      document.body.classList.toggle('dark-outer', state.mode === 'dark');
     }
 
     function setTab(tab) {
@@ -468,6 +417,7 @@
       if (tab === 'more') state.moreView = 'menu';
       saveState();
       render();
+      if (tab === 'qibla' && !ui.qiblaLive) startCompassSilently();
     }
 
     function goMore(view) {
@@ -477,6 +427,7 @@
       render();
       if (view === 'ramadan') loadRamadanCalendar();
       if (view === 'calendar') loadHijriCalendar();
+      if (view === 'admin' && state.admin.loggedIn) fetchRemoteContent(true);
     }
 
     function toggleDarkMode() {
@@ -493,7 +444,7 @@
       render();
     }
 
-    // ---------- 15-Second Adhan Engine (Real MP3 in APK/iOS + Web Audio Fallback) ----------
+    // ---------- 15-Second Adhan Engine (Real MP3 + Fallback Chime + Hardware Key Stop) ----------
     let adhanCtx = null;
     let adhanAudio = null;
     let adhanTimer = null;
@@ -506,17 +457,10 @@
         const master = adhanCtx.createGain();
         master.gain.value = Math.max(0.05, (state.adhanVolume / 100) * 0.28);
         master.connect(adhanCtx.destination);
-
         const notes = [
-          [293.66, 0.0, 1.8],
-          [311.13, 2.0, 1.4],
-          [369.99, 3.6, 2.2],
-          [392.00, 6.0, 1.8],
-          [369.99, 8.0, 1.5],
-          [311.13, 9.7, 1.6],
-          [293.66, 11.5, 3.2]
+          [293.66, 0.0, 1.8], [311.13, 2.0, 1.4], [369.99, 3.6, 2.2],
+          [392.00, 6.0, 1.8], [369.99, 8.0, 1.5], [311.13, 9.7, 1.6], [293.66, 11.5, 3.2]
         ];
-
         const now = adhanCtx.currentTime;
         notes.forEach(([freq, start, dur]) => {
           const osc = adhanCtx.createOscillator();
@@ -575,14 +519,13 @@
       }
     }
 
-    // Bridge for native Android MainActivity hardware keys (Power / Volume)
     window.__youMuslimStopAdhan = () => {
       if (!ui.adhanPlaying) return false;
       stopAdhan();
       return true;
     };
 
-    // ---------- 7-LANGUAGE FULL UI TRANSLATIONS ----------
+    // ---------- 7-LANGUAGE TRANSLATIONS ----------
     const LANGUAGES = [
       { id: 'en', label: 'English', bcp47: 'en-US', rtl: false },
       { id: 'bn', label: 'বাংলা', bcp47: 'bn-BD', rtl: false },
@@ -601,14 +544,14 @@
         verseOfDay: 'Verse of the Day', fromApp: 'From YouMuslim',
         qtQibla: 'Qibla', qtQuran: 'Quran', qtDuas: 'Duas', qtGuide: 'Guide', qtTasbih: 'Tasbih', qtRamadan: 'Ramadan', qtCalendar: 'Calendar', qtNames: '99 Names',
         quranTitle: 'The Noble Quran', quranSub: 'Arabic Uthmani · Bangla · English', surahTab: 'Surah (114)', paraTab: 'Para / Juz (30)', searchPh: 'Search surahs by name or number…', listen: 'Listen', pause: 'Pause',
-        qiblaTitle: 'Qibla Direction', topOfPhone: 'Top of Phone', facingQibla: 'You are facing Qibla!', turnRight: 'Turn right', turnLeft: 'Turn left', simRotation: 'Simulate Phone Rotation', enableCompass: 'Enable Live Phone Compass', liveActive: 'Live Sensor Active', distMakkah: 'Distance to Makkah', coords: 'Coordinates',
+        qiblaTitle: 'Qibla Direction', topOfPhone: 'Top of Phone', facingQibla: 'You are facing Qibla!', turnRight: 'Turn right', turnLeft: 'Turn left', simRotation: 'Manual Compass Check', enableCompass: 'Enable Live Phone Compass', liveActive: 'Live Sensor Active', distMakkah: 'Distance to Makkah', coords: 'Coordinates',
         duasTitle: 'Duas & Supplications', duasSub: 'Authentic Duas from Quran & Sunnah',
         playTitle: 'Voice Player', playSub: 'Listen to prayer times, Verse & Dua, and Prayer Guide aloud', playTimes: "Today's Prayer Times", playVerse: 'Verse & Dua of the Day', playGuide: 'Prayer Guide — Listen', playBtn: 'Play', stopBtn: 'Stop', nowPlaying: 'Now playing',
         moreTitle: 'More Tools', prayerGuide: 'Prayer Guide (Namaz)', prayerGuideHint: 'Rakat chart & step-by-step guide', tasbih: 'Tasbih Counter', tasbihHint: 'Circular dhikr counter & sessions', ramadan: 'Ramadan Calendar', ramadanHint: 'Suhoor & Iftar daily times', hijriCal: 'Hijri Calendar', hijriCalHint: 'Gregorian & Hijri dates', names99: '99 Names of Allah', names99Hint: 'Asma ul Husna with meanings', bookmarks: 'Quran Bookmarks', settings: 'Settings & Themes', settingsHint: 'Language, themes, GPS & 15s Adhan',
         contactSupport: 'Contact & Support', contactSub: 'Setupclub.com · Ads-Free · Treat me a coffee',
-        rakatChart: 'Rakat Chart', stepByStep: 'Step-by-Step Guide', totalRakats: 'Total Rakats', quickSummary: 'Quick Summary',
+        rakatChart: 'Rakat Chart', stepByStep: 'Step-by-Step Guide', totalRakats: 'Total Rakats',
         darkMode: 'Dark Mode', themeColour: 'Theme Colour', appLanguage: 'App Language', calcMethod: 'Prayer Calculation Method', locationTitle: 'Client Location (Auto)', detectGps: 'Refresh GPS', saveCity: 'Save City & Refresh', adhanTitle: 'Automatic Adhan (15s)', adhanSub: 'Plays 15 seconds at each enabled prayer time', adhanVol: 'Adhan Volume', testAdhan: 'Test 15s Adhan', adhanPlayingTitle: 'Adhan Playing', secLeft: 's left of 15s',
-        adminTitle: 'Owner Admin Publisher', logoutBtn: 'Log Out', manualTab: 'Manual Edit & Paste', postsTab: 'Posts Manager', saveAllAdmin: 'Save & Update Home Now',
+        adminTitle: 'Owner Admin Publisher', logoutBtn: 'Log Out', manualTab: 'Manual Edit & Paste', postsTab: 'Posts Manager', saveAllAdmin: 'Publish Live to All Users',
         prayers: { Fajr: 'Fajr', Sunrise: 'Sunrise', Dhuhr: 'Dhuhr', Asr: 'Asr', Maghrib: 'Maghrib', Isha: 'Isha' }
       },
       bn: {
@@ -618,14 +561,14 @@
         verseOfDay: 'আজকের আয়াত', fromApp: 'ইউমুসলিম থেকে',
         qtQibla: 'কিবলা', qtQuran: 'কুরআন', qtDuas: 'দোয়া', qtGuide: 'নামাজ গাইড', qtTasbih: 'তাসবিহ', qtRamadan: 'রমজান', qtCalendar: 'ক্যালেন্ডার', qtNames: '৯৯ নাম',
         quranTitle: 'পবিত্র কুরআন', quranSub: 'আরবি উসমানি · বাংলা · ইংরেজি', surahTab: 'সূরা (১১৪)', paraTab: 'পারা / জুয (৩০)', searchPh: 'নাম বা নম্বর দিয়ে সূরা খুঁজুন…', listen: 'শুনুন', pause: 'বিরতি',
-        qiblaTitle: 'কিবলার দিক', topOfPhone: 'ফোনের উপরের দিক', facingQibla: 'আপনি কিবলার দিকে মুখ করে আছেন!', turnRight: 'ডানে ঘুরুন', turnLeft: 'বামে ঘুরুন', simRotation: 'ফোন ঘোরানো পরীক্ষা করুন', enableCompass: 'লাইভ কম্পাস চালু করুন', liveActive: 'লাইভ সেন্সর চালু', distMakkah: 'মক্কার দূরত্ব', coords: 'স্থানাঙ্ক',
+        qiblaTitle: 'কিবলার দিক', topOfPhone: 'ফোনের উপরের দিক', facingQibla: 'আপনি কিবলার দিকে মুখ করে আছেন!', turnRight: 'ডানে ঘুরুন', turnLeft: 'বামে ঘুরুন', simRotation: 'কম্পাস পরীক্ষা করুন', enableCompass: 'লাইভ কম্পাস চালু করুন', liveActive: 'লাইভ সেন্সর চালু', distMakkah: 'মক্কার দূরত্ব', coords: 'স্থানাঙ্ক',
         duasTitle: 'দোয়া ও জিকির', duasSub: 'কুরআন ও সুন্নাহ থেকে সহীহ দোয়া',
         playTitle: 'ভয়েস প্লেয়ার', playSub: 'নামাজের সময়, আয়াত ও নামাজ গাইড শুনুন', playTimes: 'আজকের নামাজের সময়', playVerse: 'আজকের আয়াত ও দোয়া', playGuide: 'নামাজ গাইড — শুনুন', playBtn: 'শুনুন', stopBtn: 'থামান', nowPlaying: 'এখন চলছে',
         moreTitle: 'আরও টুলস', prayerGuide: 'নামাজ গাইড', prayerGuideHint: 'রাকাত তালিকা ও ধাপে ধাপে নিয়ম', tasbih: 'তাসবিহ কাউন্টার', tasbihHint: 'জিকির গণনা ও সেশন সংরক্ষণ', ramadan: 'রমজান ক্যালেন্ডার', ramadanHint: 'প্রতিদিনের সেহরি ও ইফতারের সময়', hijriCal: 'হিজরি ক্যালেন্ডার', hijriCalHint: 'ইংরেজি ও হিজরি তারিখ', names99: 'আল্লাহর ৯৯ নাম', names99Hint: 'অর্থসহ আসমাউল হুসনা', bookmarks: 'কুরআন বুকমার্ক', settings: 'সেটিংস ও থিম', settingsHint: 'ভাষা, রঙ, GPS ও ১৫ সে. আজান',
         contactSupport: 'যোগাযোগ ও সাপোর্ট', contactSub: 'Setupclub.com · বিজ্ঞাপনমুক্ত · কফি ট্রিট',
-        rakatChart: 'রাকাত তালিকা', stepByStep: 'ধাপে ধাপে নিয়ম', totalRakats: 'মোট রাকাত', quickSummary: 'সংক্ষিপ্ত তালিকা',
+        rakatChart: 'রাকাত তালিকা', stepByStep: 'ধাপে ধাপে নিয়ম', totalRakats: 'মোট রাকাত',
         darkMode: 'ডার্ক মোড', themeColour: 'থিমের রঙ', appLanguage: 'অ্যাপের ভাষা', calcMethod: 'নামাজ গণনার পদ্ধতি', locationTitle: 'অবস্থান (স্বয়ংক্রিয়)', detectGps: 'GPS রিফ্রেশ', saveCity: 'শহর সংরক্ষণ করুন', adhanTitle: 'স্বয়ংক্রিয় আজান (১৫ সেকেন্ড)', adhanSub: '৫ ওয়াক্ত নামাজের সময় ১৫ সেকেন্ড আজান বাজবে', adhanVol: 'আজানের ভলিউম', testAdhan: '১৫ সে. আজান টেস্ট', adhanPlayingTitle: 'আজান চলছে', secLeft: 'সেকেন্ড বাকি',
-        adminTitle: 'অ্যাডমিন প্যানেল', logoutBtn: 'লগ আউট', manualTab: 'ম্যানুয়াল এডিট ও পেস্ট', postsTab: 'পোস্ট ম্যানেজার', saveAllAdmin: 'সংরক্ষণ ও হোম আপডেট করুন',
+        adminTitle: 'অ্যাডমিন প্যানেল', logoutBtn: 'লগ আউট', manualTab: 'ম্যানুয়াল এডিট ও পেস্ট', postsTab: 'পোস্ট ম্যানেজার', saveAllAdmin: 'সকল ইউজারের জন্য পাবলিশ করুন',
         prayers: { Fajr: 'ফজর', Sunrise: 'সূর্যোদয়', Dhuhr: 'যোহর', Asr: 'আসর', Maghrib: 'মাগরিব', Isha: 'এশা' }
       },
       ar: {
@@ -635,14 +578,14 @@
         verseOfDay: 'آية اليوم', fromApp: 'من يومسلم',
         qtQibla: 'القبلة', qtQuran: 'القرآن', qtDuas: 'الأدعية', qtGuide: 'دليل الصلاة', qtTasbih: 'التسبيح', qtRamadan: 'رمضان', qtCalendar: 'التقويم', qtNames: 'الأسماء',
         quranTitle: 'القرآن الكريم', quranSub: 'الرسم العثماني · البنغالية · الإنجليزية', surahTab: 'السور (١١٤)', paraTab: 'الأجزاء (٣٠)', searchPh: 'ابحث في السور بالاسم أو الرقم…', listen: 'استمع', pause: 'إيقاف',
-        qiblaTitle: 'اتجاه القبلة', topOfPhone: 'أعلى الهاتف', facingQibla: 'أنت تواجه القبلة!', turnRight: 'استدر يميناً', turnLeft: 'استدر يساراً', simRotation: 'محاكاة دوران الهاتف', enableCompass: 'تفعيل بوصلة الهاتف', liveActive: 'البوصلة نشطة', distMakkah: 'المسافة إلى مكة', coords: 'الإحداثيات',
+        qiblaTitle: 'اتجاه القبلة', topOfPhone: 'أعلى الهاتف', facingQibla: 'أنت تواجه القبلة!', turnRight: 'استدر يميناً', turnLeft: 'استدر يساراً', simRotation: 'اختبار البوصلة', enableCompass: 'تفعيل بوصلة الهاتف', liveActive: 'البوصلة نشطة', distMakkah: 'المسافة إلى مكة', coords: 'الإحداثيات',
         duasTitle: 'الأدعية والأذكار', duasSub: 'أدعية صحيحة من القرآن والسنة',
         playTitle: 'المشغّل الصوتي', playSub: 'استمع لمواقيت الصلاة وآية اليوم ودليل الصلاة', playTimes: 'مواقيت صلاة اليوم', playVerse: 'آية ودعاء اليوم', playGuide: 'دليل الصلاة — استمع', playBtn: 'تشغيل', stopBtn: 'إيقاف', nowPlaying: 'يعمل الآن',
         moreTitle: 'المزيد من الأدوات', prayerGuide: 'دليل الصلاة', prayerGuideHint: 'عدد الركعات والخطوات', tasbih: 'عدّاد التسبيح', tasbihHint: 'عُدّ أذكارك واحفظ الجلسات', ramadan: 'تقويم رمضان', ramadanHint: 'مواعيد السحور والإفطار', hijriCal: 'التقويم الهجري', hijriCalHint: 'التواريخ الميلادية والهجريّة', names99: 'أسماء الله الحسنى', names99Hint: '٩٩ اسماً مع المعاني', bookmarks: 'علامات القرآن', settings: 'الإعدادات والسمات', settingsHint: 'اللغة والألوان والموقع والأذان',
         contactSupport: 'التواصل والدعم', contactSub: 'Setupclub.com · بدون إعلانات · ادعمنا بقهوة',
-        rakatChart: 'جدول الركعات', stepByStep: 'خطوة بخطوة', totalRakats: 'مجموع الركعات', quickSummary: 'ملخص سريع',
+        rakatChart: 'جدول الركعات', stepByStep: 'خطوة بخطوة', totalRakats: 'مجموع الركعات',
         darkMode: 'الوضع الداكن', themeColour: 'لون السمة', appLanguage: 'لغة التطبيق', calcMethod: 'طريقة حساب الصلاة', locationTitle: 'الموقع (تلقائي)', detectGps: 'تحديث GPS', saveCity: 'حفظ المدينة', adhanTitle: 'الأذان التلقائي (١٥ ثانية)', adhanSub: 'يعمل ١٥ ثانية تلقائياً عند وقت الصلاة', adhanVol: 'صوت الأذان', testAdhan: 'اختبار الأذان (١٥ ث)', adhanPlayingTitle: 'الأذان يعمل الآن', secLeft: 'ث متبقية',
-        adminTitle: 'لوحة المسؤول', logoutBtn: 'خروج', manualTab: 'تعديل ولصق يدوي', postsTab: 'إدارة المنشورات', saveAllAdmin: 'حفظ وتحديث الرئيسية',
+        adminTitle: 'لوحة المسؤول', logoutBtn: 'خروج', manualTab: 'تعديل ولصق يدوي', postsTab: 'إدارة المنشورات', saveAllAdmin: 'نشر التحديثات للجميع',
         prayers: { Fajr: 'الفجر', Sunrise: 'الشروق', Dhuhr: 'الظهر', Asr: 'العصر', Maghrib: 'المغرب', Isha: 'العشاء' }
       },
       hi: {
@@ -652,14 +595,14 @@
         verseOfDay: 'आज की आयत', fromApp: 'यूमस्लिम से',
         qtQibla: 'क़िबला', qtQuran: 'क़ुरआन', qtDuas: 'दुआएँ', qtGuide: 'गाइड', qtTasbih: 'तसबीह', qtRamadan: 'रमज़ान', qtCalendar: 'कैलेंडर', qtNames: '99 नाम',
         quranTitle: 'पवित्र क़ुरआन', quranSub: 'अरबी उस्मानी · बांग्ला · अंग्रेज़ी', surahTab: 'सूरह (114)', paraTab: 'पारा (30)', searchPh: 'नाम या नंबर से सूरह खोजें…', listen: 'सुनें', pause: 'रोकें',
-        qiblaTitle: 'क़िबला दिशा', topOfPhone: 'फ़ोन का ऊपरी हिस्सा', facingQibla: 'आप क़िबले की ओर हैं!', turnRight: 'दाएँ मुड़ें', turnLeft: 'बाएँ मुड़ें', simRotation: 'फ़ोन घुमाकर देखें', enableCompass: 'लाइव कंपास चालू करें', liveActive: 'सेंसर सक्रिय', distMakkah: 'मक्का से दूरी', coords: 'निर्देशांक',
+        qiblaTitle: 'क़िबला दिशा', topOfPhone: 'फ़ोन का ऊपरी हिस्सा', facingQibla: 'आप क़िबले की ओर हैं!', turnRight: 'दाएँ मुड़ें', turnLeft: 'बाएँ मुड़ें', simRotation: 'कंपास टेस्ट', enableCompass: 'लाइव कंपास चालू करें', liveActive: 'सेंसर सक्रिय', distMakkah: 'मक्का से दूरी', coords: 'निर्देशांक',
         duasTitle: 'दुआएँ', duasSub: 'क़ुरआन और सुन्नत से दुआएँ',
         playTitle: 'वॉइस प्लेयर', playSub: 'नमाज़ का समय, आयत और गाइड सुनें', playTimes: 'आज की नमाज़ के समय', playVerse: 'आज की आयत और दुआ', playGuide: 'नमाज़ गाइड — सुनें', playBtn: 'चलाएँ', stopBtn: 'रोकें', nowPlaying: 'चल रहा है',
         moreTitle: 'और उपकरण', prayerGuide: 'नमाज़ गाइड', prayerGuideHint: 'रकात चार्ट और कदम-दर-कदम', tasbih: 'तसबीह काउंटर', tasbihHint: 'ज़िक्र गिनें और सहेजें', ramadan: 'रमज़ान कैलेंडर', ramadanHint: 'सहरी और इफ़्तार समय', hijriCal: 'हिजरी कैलेंडर', hijriCalHint: 'ग्रेगोरियन और हिजरी तारीख', names99: 'अल्लाह के 99 नाम', names99Hint: 'अर्थ सहित अस्मा-उल-हुस्ना', bookmarks: 'बुकमार्क', settings: 'सेटिंग्स और थीम', settingsHint: 'भाषा, थीम, GPS और 15s अज़ान',
         contactSupport: 'संपर्क और सहायता', contactSub: 'Setupclub.com · विज्ञापन-मुक्त · कॉफ़ी सपोर्ट',
-        rakatChart: 'रकात चार्ट', stepByStep: 'कदम-दर-कदम', totalRakats: 'कुल रकात', quickSummary: 'संक्षिप्त सारणी',
+        rakatChart: 'रकात चार्ट', stepByStep: 'कदम-दर-कदम', totalRakats: 'कुल रकात',
         darkMode: 'डार्क मोड', themeColour: 'थीम का रंग', appLanguage: 'ऐप की भाषा', calcMethod: 'गणना विधि', locationTitle: 'स्थान (स्वचालित)', detectGps: 'GPS रीफ़्रेश', saveCity: 'शहर सहेजें', adhanTitle: 'ऑटो अज़ान (15 सेकंड)', adhanSub: 'नमाज़ के समय 15 सेकंड अज़ान बजेगी', adhanVol: 'अज़ान वॉल्यूम', testAdhan: '15s अज़ान टेस्ट', adhanPlayingTitle: 'अज़ान चल रही है', secLeft: 'सेकंड शेष',
-        adminTitle: 'एडमिन पैनल', logoutBtn: 'लॉग आउट', manualTab: 'मैन्युअल एडिट और पेस्ट', postsTab: 'पोस्ट मैनेजर', saveAllAdmin: 'सहेजें और होम अपडेट करें',
+        adminTitle: 'एडमिन पैनल', logoutBtn: 'लॉग आउट', manualTab: 'मैन्युअल एडिट और पेस्ट', postsTab: 'पोस्ट मैनेजर', saveAllAdmin: 'सभी यूज़र्स के लिए पब्लिश करें',
         prayers: { Fajr: 'फ़ज्र', Sunrise: 'सूर्योदय', Dhuhr: 'ज़ुहर', Asr: 'अस्र', Maghrib: 'मग़रिब', Isha: 'ईशा' }
       },
       ur: {
@@ -669,14 +612,14 @@
         verseOfDay: 'آج کی آیت', fromApp: 'یومسلم سے',
         qtQibla: 'قبلہ', qtQuran: 'قرآن', qtDuas: 'دعائیں', qtGuide: 'گائیڈ', qtTasbih: 'تسبیح', qtRamadan: 'رمضان', qtCalendar: 'کیلنڈر', qtNames: '99 نام',
         quranTitle: 'قرآن مجید', quranSub: 'عربی عثمانی · بنگلہ · انگریزی', surahTab: 'سورتیں (114)', paraTab: 'پارے (30)', searchPh: 'نام یا نمبر سے سورت تلاش کریں…', listen: 'سنیں', pause: 'روکیں',
-        qiblaTitle: 'قبلہ کی سمت', topOfPhone: 'فون کا اوپری حصہ', facingQibla: 'آپ قبلہ رخ ہیں!', turnRight: 'دائیں مڑیں', turnLeft: 'بائیں مڑیں', simRotation: 'فون گھما کر دیکھیں', enableCompass: 'لائیو کمپاس چلائیں', liveActive: 'سینسر فعال', distMakkah: 'مکہ سے فاصلہ', coords: 'نقاط',
+        qiblaTitle: 'قبلہ کی سمت', topOfPhone: 'فون کا اوپری حصہ', facingQibla: 'آپ قبلہ رخ ہیں!', turnRight: 'دائیں مڑیں', turnLeft: 'بائیں مڑیں', simRotation: 'کمپاس ٹیسٹ', enableCompass: 'لائیو کمپاس چلائیں', liveActive: 'سینسر فعال', distMakkah: 'مکہ سے فاصلہ', coords: 'نقاط',
         duasTitle: 'دعائیں', duasSub: 'قرآن و سنت سے مستند دعائیں',
         playTitle: 'وائس پلیئر', playSub: 'نماز کے اوقات، آیت اور گائیڈ سنیں', playTimes: 'آج کی نماز کے اوقات', playVerse: 'آج کی آیت اور دعا', playGuide: 'نماز گائیڈ — سنیں', playBtn: 'چلائیں', stopBtn: 'بند کریں', nowPlaying: 'چل رہا ہے',
         moreTitle: 'مزید اوزار', prayerGuide: 'نماز گائیڈ', prayerGuideHint: 'رکعات چارٹ اور مرحلہ وار طریقہ', tasbih: 'تسبیح کاؤنٹر', tasbihHint: 'ذکر گنیں اور محفوظ کریں', ramadan: 'رمضان کیلنڈر', ramadanHint: 'سحری اور افطار کے اوقات', hijriCal: 'ہجری کیلنڈر', hijriCalHint: 'گریگورین اور ہجری تاریخیں', names99: 'اللہ کے 99 نام', names99Hint: 'معانی کے ساتھ اسماء الحسنیٰ', bookmarks: 'بک مارکس', settings: 'ترتیبات اور تھیمز', settingsHint: 'زبان، تھیم، GPS اور 15s اذان',
         contactSupport: 'رابطہ اور سپورٹ', contactSub: 'Setupclub.com · اشتہارات سے پاک · کافی سپورٹ',
-        rakatChart: 'رکعات چارٹ', stepByStep: 'مرحلہ وار طریقہ', totalRakats: 'کل رکعات', quickSummary: 'مختصر خلاصہ',
+        rakatChart: 'رکعات چارٹ', stepByStep: 'مرحلہ وار طریقہ', totalRakats: 'کل رکعات',
         darkMode: 'ڈارک موڈ', themeColour: 'تھیم کا رنگ', appLanguage: 'ایپ کی زبان', calcMethod: 'حساب کا طریقہ', locationTitle: 'مقام (خودکار)', detectGps: 'GPS تازہ کریں', saveCity: 'شہر محفوظ کریں', adhanTitle: 'خودکار اذان (15 سیکنڈ)', adhanSub: 'نماز کے وقت 15 سیکنڈ اذان چلے گی', adhanVol: 'اذان کی آواز', testAdhan: '15s اذان ٹیسٹ', adhanPlayingTitle: 'اذان چل رہی ہے', secLeft: 'سیکنڈ باقی',
-        adminTitle: 'ایڈمن پینل', logoutBtn: 'لاگ آؤٹ', manualTab: 'دستی ترمیم اور پیسٹ', postsTab: 'پوسٹس منیجر', saveAllAdmin: 'محفوظ کریں اور ہوم اپڈیٹ کریں',
+        adminTitle: 'ایڈمن پینل', logoutBtn: 'لاگ آؤٹ', manualTab: 'دستی ترمیم اور پیسٹ', postsTab: 'پوسٹس منیجر', saveAllAdmin: 'تمام صارفین کے لیے شائع کریں',
         prayers: { Fajr: 'فجر', Sunrise: 'طلوع', Dhuhr: 'ظہر', Asr: 'عصر', Maghrib: 'مغرب', Isha: 'عشاء' }
       },
       id: {
@@ -686,14 +629,14 @@
         verseOfDay: 'Ayat Hari Ini', fromApp: 'Dari YouMuslim',
         qtQibla: 'Kiblat', qtQuran: "Al-Qur'an", qtDuas: 'Doa', qtGuide: 'Panduan', qtTasbih: 'Tasbih', qtRamadan: 'Ramadan', qtCalendar: 'Kalender', qtNames: '99 Nama',
         quranTitle: "Al-Qur'an Mulia", quranSub: 'Arab Utsmani · Bangla · Inggris', surahTab: 'Surah (114)', paraTab: 'Juz (30)', searchPh: 'Cari surah…', listen: 'Dengar', pause: 'Jeda',
-        qiblaTitle: 'Arah Kiblat', topOfPhone: 'Atas Ponsel', facingQibla: 'Anda Menghadap Kiblat!', turnRight: 'Putar kanan', turnLeft: 'Putar kiri', simRotation: 'Simulasi Rotasi Ponsel', enableCompass: 'Aktifkan Kompas', liveActive: 'Kompas Aktif', distMakkah: 'Jarak ke Makkah', coords: 'Koordinat',
+        qiblaTitle: 'Arah Kiblat', topOfPhone: 'Atas Ponsel', facingQibla: 'Anda Menghadap Kiblat!', turnRight: 'Putar kanan', turnLeft: 'Putar kiri', simRotation: 'Tes Kompas Manual', enableCompass: 'Aktifkan Kompas', liveActive: 'Kompas Aktif', distMakkah: 'Jarak ke Makkah', coords: 'Koordinat',
         duasTitle: 'Doa & Zikir', duasSub: "Doa autentik dari Al-Qur'an & Sunnah",
         playTitle: 'Pemutar Suara', playSub: 'Dengarkan jadwal salat, ayat & panduan salat', playTimes: 'Jadwal Salat Hari Ini', playVerse: 'Ayat & Doa Hari Ini', playGuide: 'Panduan Salat — Dengar', playBtn: 'Putar', stopBtn: 'Berhenti', nowPlaying: 'Diputar',
         moreTitle: 'Alat Lainnya', prayerGuide: 'Panduan Salat', prayerGuideHint: 'Jumlah rakaat & langkah', tasbih: 'Penghitung Tasbih', tasbihHint: 'Hitung zikir & simpan sesi', ramadan: 'Kalender Ramadan', ramadanHint: 'Jadwal Sahur & Berbuka', hijriCal: 'Kalender Hijriah', hijriCalHint: 'Tanggal Masehi & Hijriah', names99: '99 Nama Allah', names99Hint: 'Asmaul Husna & artinya', bookmarks: "Penanda Al-Qur'an", settings: 'Pengaturan & Tema', settingsHint: 'Bahasa, tema, GPS & Azan 15 dtk',
         contactSupport: 'Kontak & Dukungan', contactSub: 'Setupclub.com · Bebas Iklan · Traktir Kopi',
-        rakatChart: 'Daftar Rakaat', stepByStep: 'Langkah demi Langkah', totalRakats: 'Total Rakaat', quickSummary: 'Ringkasan',
+        rakatChart: 'Daftar Rakaat', stepByStep: 'Langkah demi Langkah', totalRakats: 'Total Rakaat',
         darkMode: 'Mode Gelap', themeColour: 'Warna Tema', appLanguage: 'Bahasa Aplikasi', calcMethod: 'Metode Perhitungan', locationTitle: 'Lokasi (Otomatis)', detectGps: 'Segarkan GPS', saveCity: 'Simpan Kota', adhanTitle: 'Azan Otomatis (15 dtk)', adhanSub: 'Berbunyi 15 detik setiap waktu salat', adhanVol: 'Volume Azan', testAdhan: 'Tes Azan 15 dtk', adhanPlayingTitle: 'Azan Berkumandang', secLeft: 'dtk tersisa',
-        adminTitle: 'Panel Admin', logoutBtn: 'Keluar', manualTab: 'Edit & Tempel Manual', postsTab: 'Kelola Postingan', saveAllAdmin: 'Simpan & Perbarui Beranda',
+        adminTitle: 'Panel Admin', logoutBtn: 'Keluar', manualTab: 'Edit & Tempel Manual', postsTab: 'Kelola Postingan', saveAllAdmin: 'Publikasikan ke Semua Pengguna',
         prayers: { Fajr: 'Subuh', Sunrise: 'Terbit', Dhuhr: 'Zuhur', Asr: 'Asar', Maghrib: 'Magrib', Isha: 'Isya' }
       },
       ms: {
@@ -703,14 +646,14 @@
         verseOfDay: 'Ayat Hari Ini', fromApp: 'Daripada YouMuslim',
         qtQibla: 'Kiblat', qtQuran: 'Al-Quran', qtDuas: 'Doa', qtGuide: 'Panduan', qtTasbih: 'Tasbih', qtRamadan: 'Ramadan', qtCalendar: 'Kalendar', qtNames: '99 Nama',
         quranTitle: 'Al-Quran Mulia', quranSub: 'Arab Uthmani · Bangla · Inggeris', surahTab: 'Surah (114)', paraTab: 'Juzuk (30)', searchPh: 'Cari surah…', listen: 'Dengar', pause: 'Jeda',
-        qiblaTitle: 'Arah Kiblat', topOfPhone: 'Atas Telefon', facingQibla: 'Anda Menghadap Kiblat!', turnRight: 'Pusing kanan', turnLeft: 'Pusing kiri', simRotation: 'Simulasi Putaran Telefon', enableCompass: 'Aktifkan Kompas', liveActive: 'Kompas Aktif', distMakkah: 'Jarak ke Makkah', coords: 'Koordinat',
+        qiblaTitle: 'Arah Kiblat', topOfPhone: 'Atas Telefon', facingQibla: 'Anda Menghadap Kiblat!', turnRight: 'Pusing kanan', turnLeft: 'Pusing kiri', simRotation: 'Uji Kompas Manual', enableCompass: 'Aktifkan Kompas', liveActive: 'Kompas Aktif', distMakkah: 'Jarak ke Makkah', coords: 'Koordinat',
         duasTitle: 'Doa & Zikir', duasSub: 'Doa sahih daripada Al-Quran & Sunnah',
         playTitle: 'Pemain Suara', playSub: 'Dengar waktu solat, ayat & panduan solat', playTimes: 'Waktu Solat Hari Ini', playVerse: 'Ayat & Doa Hari Ini', playGuide: 'Panduan Solat — Dengar', playBtn: 'Main', stopBtn: 'Berhenti', nowPlaying: 'Sedang dimainkan',
         moreTitle: 'Alat Lagi', prayerGuide: 'Panduan Solat', prayerGuideHint: 'Bilangan rakaat & langkah', tasbih: 'Kaunter Tasbih', tasbihHint: 'Kira zikir & simpan sesi', ramadan: 'Kalendar Ramadan', ramadanHint: 'Waktu Sahur & Berbuka', hijriCal: 'Kalendar Hijri', hijriCalHint: 'Tarikh Masihi & Hijri', names99: '99 Nama Allah', names99Hint: 'Asma ul Husna & makna', bookmarks: 'Penanda Al-Quran', settings: 'Tetapan & Tema', settingsHint: 'Bahasa, tema, GPS & Azan 15s',
         contactSupport: 'Hubungi & Sokongan', contactSub: 'Setupclub.com · Tanpa Iklan · Belanja Kopi',
-        rakatChart: 'Carta Rakaat', stepByStep: 'Langkah demi Langkah', totalRakats: 'Jumlah Rakaat', quickSummary: 'Ringkasan',
+        rakatChart: 'Carta Rakaat', stepByStep: 'Langkah demi Langkah', totalRakats: 'Jumlah Rakaat',
         darkMode: 'Mod Gelap', themeColour: 'Warna Tema', appLanguage: 'Bahasa Aplikasi', calcMethod: 'Kaedah Kiraan', locationTitle: 'Lokasi (Automatik)', detectGps: 'Segarkan GPS', saveCity: 'Simpan Bandar', adhanTitle: 'Azan Automatik (15 saat)', adhanSub: 'Dimainkan 15 saat pada setiap waktu solat', adhanVol: 'Kelantangan Azan', testAdhan: 'Uji Azan 15s', adhanPlayingTitle: 'Azan Sedang Dimainkan', secLeft: 's berbaki',
-        adminTitle: 'Panel Admin', logoutBtn: 'Log Keluar', manualTab: 'Edit & Tampal Manual', postsTab: 'Pengurus Siaran', saveAllAdmin: 'Simpan & Kemas Kini Utama',
+        adminTitle: 'Panel Admin', logoutBtn: 'Log Keluar', manualTab: 'Edit & Tampal Manual', postsTab: 'Pengurus Siaran', saveAllAdmin: 'Terbitkan ke Semua Pengguna',
         prayers: { Fajr: 'Subuh', Sunrise: 'Syuruk', Dhuhr: 'Zuhur', Asr: 'Asar', Maghrib: 'Maghrib', Isha: 'Isyak' }
       }
     };
@@ -738,7 +681,7 @@
       showToast._t = setTimeout(() => el.classList.remove('show'), 2800);
     }
 
-    // ---------- Constants & Data ----------
+    // ---------- Full Constants & Offline Data (All 114 Surahs + All 99 Names) ----------
     const CALC_METHODS = [
       { id: 3, name: 'Muslim World League' },
       { id: 2, name: 'ISNA — North America' },
@@ -749,8 +692,8 @@
     ];
 
     const FALLBACK_PRAYER_DATA = {
-      timings: { Fajr: '06:51', Sunrise: '08:25', Dhuhr: '13:08', Asr: '15:30', Maghrib: '17:49', Isha: '19:17' },
-      hijri: { day: '30', monthEn: 'Jumada al-Thani', monthAr: 'جُمادى الآخرة', year: '1448' },
+      timings: { Fajr: '05:15', Sunrise: '06:35', Dhuhr: '12:25', Asr: '15:45', Maghrib: '18:10', Isha: '19:30' },
+      hijri: { day: '1', monthEn: 'Rajab', monthAr: 'رَجَب', year: '1448' },
       gregorianReadable: new Date().toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }),
       methodName: 'Muslim World League'
     };
@@ -772,14 +715,53 @@
       [15,"Al-Hijr","الحجر","The Rocky Tract",99,"Meccan"],[16,"An-Nahl","النحل","The Bee",128,"Meccan"],
       [17,"Al-Isra","الإسراء","The Night Journey",111,"Meccan"],[18,"Al-Kahf","الكهف","The Cave",110,"Meccan"],
       [19,"Maryam","مريم","Mary",98,"Meccan"],[20,"Ta-Ha","طه","Ta-Ha",135,"Meccan"],
-      [36,"Ya-Sin","يس","Ya Sin",83,"Meccan"],[55,"Ar-Rahman","الرحمن","The Beneficent",78,"Medinan"],
-      [56,"Al-Waqi'ah","الواقعة","The Inevitable",96,"Meccan"],[67,"Al-Mulk","الملك","The Sovereignty",30,"Meccan"],
-      [78,"An-Naba","النبأ","The Tidings",40,"Meccan"],[87,"Al-A'la","الأعلى","The Most High",19,"Meccan"],
+      [21,"Al-Anbiya","الأنبياء","The Prophets",112,"Meccan"],[22,"Al-Hajj","الحج","The Pilgrimage",78,"Medinan"],
+      [23,"Al-Mu'minun","المؤمنون","The Believers",118,"Meccan"],[24,"An-Nur","النور","The Light",64,"Medinan"],
+      [25,"Al-Furqan","الفرقان","The Criterion",77,"Meccan"],[26,"Ash-Shu'ara","الشعراء","The Poets",227,"Meccan"],
+      [27,"An-Naml","النمل","The Ant",93,"Meccan"],[28,"Al-Qasas","القصص","The Stories",88,"Meccan"],
+      [29,"Al-Ankabut","العنكبوت","The Spider",69,"Meccan"],[30,"Ar-Rum","الروم","The Romans",60,"Meccan"],
+      [31,"Luqman","لقمان","Luqman",34,"Meccan"],[32,"As-Sajdah","السجدة","The Prostration",30,"Meccan"],
+      [33,"Al-Ahzab","الأحزاب","The Combined Forces",73,"Medinan"],[34,"Saba","سبأ","Sheba",54,"Meccan"],
+      [35,"Fatir","فاطر","The Originator",45,"Meccan"],[36,"Ya-Sin","يس","Ya Sin",83,"Meccan"],
+      [37,"As-Saffat","الصافات","Those Drawn Up in Ranks",182,"Meccan"],[38,"Sad","ص","The Letter Sad",88,"Meccan"],
+      [39,"Az-Zumar","الزمر","The Groups",75,"Meccan"],[40,"Ghafir","غافر","The Forgiver",85,"Meccan"],
+      [41,"Fussilat","فصلت","Explained in Detail",54,"Meccan"],[42,"Ash-Shura","الشورى","Consultation",53,"Meccan"],
+      [43,"Az-Zukhruf","الزخرف","Ornaments of Gold",89,"Meccan"],[44,"Ad-Dukhan","الدخان","The Smoke",59,"Meccan"],
+      [45,"Al-Jathiyah","الجاثية","The Crouching",37,"Meccan"],[46,"Al-Ahqaf","الأحقاف","The Wind-Curved Sandhills",35,"Meccan"],
+      [47,"Muhammad","محمد","Muhammad",38,"Medinan"],[48,"Al-Fath","الفتح","The Victory",29,"Medinan"],
+      [49,"Al-Hujurat","الحجرات","The Rooms",18,"Medinan"],[50,"Qaf","ق","The Letter Qaf",45,"Meccan"],
+      [51,"Adh-Dhariyat","الذاريات","The Winnowing Winds",60,"Meccan"],[52,"At-Tur","الطور","The Mount",49,"Meccan"],
+      [53,"An-Najm","النجم","The Star",62,"Meccan"],[54,"Al-Qamar","القمر","The Moon",55,"Meccan"],
+      [55,"Ar-Rahman","الرحمن","The Beneficent",78,"Medinan"],[56,"Al-Waqi'ah","الواقعة","The Inevitable",96,"Meccan"],
+      [57,"Al-Hadid","الحديد","The Iron",29,"Medinan"],[58,"Al-Mujadila","المجادلة","The Pleading Woman",22,"Medinan"],
+      [59,"Al-Hashr","الحشر","The Exile",24,"Medinan"],[60,"Al-Mumtahanah","الممتحنة","She That is to be Examined",13,"Medinan"],
+      [61,"As-Saff","الصف","The Ranks",14,"Medinan"],[62,"Al-Jumu'ah","الجمعة","Friday",11,"Medinan"],
+      [63,"Al-Munafiqun","المنافقون","The Hypocrites",11,"Medinan"],[64,"At-Taghabun","التغابن","Mutual Disillusion",18,"Medinan"],
+      [65,"At-Talaq","الطلاق","Divorce",12,"Medinan"],[66,"At-Tahrim","التحريم","The Prohibition",12,"Medinan"],
+      [67,"Al-Mulk","الملك","The Sovereignty",30,"Meccan"],[68,"Al-Qalam","القلم","The Pen",52,"Meccan"],
+      [69,"Al-Haqqah","الحاقة","The Reality",52,"Meccan"],[70,"Al-Ma'arij","المعارج","The Ascending Stairways",44,"Meccan"],
+      [71,"Nuh","نوح","Noah",28,"Meccan"],[72,"Al-Jinn","الجن","The Jinn",28,"Meccan"],
+      [73,"Al-Muzzammil","المزمل","The Enshrouded One",20,"Meccan"],[74,"Al-Muddaththir","المدثر","The Cloaked One",56,"Meccan"],
+      [75,"Al-Qiyamah","القيامة","The Resurrection",40,"Meccan"],[76,"Al-Insan","الإنسان","The Human",31,"Medinan"],
+      [77,"Al-Mursalat","المرسلات","The Emissaries",50,"Meccan"],[78,"An-Naba","النبأ","The Tidings",40,"Meccan"],
+      [79,"An-Nazi'at","النازعات","Those Who Drag Forth",46,"Meccan"],[80,"Abasa","عبس","He Frowned",42,"Meccan"],
+      [81,"At-Takwir","التكوير","The Overthrowing",29,"Meccan"],[82,"Al-Infitar","الانفطار","The Cleaving",19,"Meccan"],
+      [83,"Al-Mutaffifin","المطففين","Defrauding",36,"Meccan"],[84,"Al-Inshiqaq","الانشقاق","The Sundering",25,"Meccan"],
+      [85,"Al-Buruj","البروج","The Mansions of the Stars",22,"Meccan"],[86,"At-Tariq","الطارق","The Morning Star",17,"Meccan"],
+      [87,"Al-A'la","الأعلى","The Most High",19,"Meccan"],[88,"Al-Ghashiyah","الغاشية","The Overwhelming",26,"Meccan"],
+      [89,"Al-Fajr","الفجر","The Dawn",30,"Meccan"],[90,"Al-Balad","البلد","The City",20,"Meccan"],
+      [91,"Ash-Shams","الشمس","The Sun",15,"Meccan"],[92,"Al-Layl","الليل","The Night",21,"Meccan"],
       [93,"Ad-Duha","الضحى","The Morning Hours",11,"Meccan"],[94,"Ash-Sharh","الشرح","The Relief",8,"Meccan"],
-      [97,"Al-Qadr","القدر","The Power",5,"Meccan"],[103,"Al-Asr","العصر","The Declining Day",3,"Meccan"],
-      [108,"Al-Kawthar","الكوثر","The Abundance",3,"Meccan"],[109,"Al-Kafirun","الكافرون","The Disbelievers",6,"Meccan"],
-      [112,"Al-Ikhlas","الإخلاص","The Sincerity",4,"Meccan"],[113,"Al-Falaq","الفلق","The Daybreak",5,"Meccan"],
-      [114,"An-Nas","الناس","Mankind",6,"Meccan"]
+      [95,"At-Tin","التين","The Fig",8,"Meccan"],[96,"Al-Alaq","العلق","The Clot",19,"Meccan"],
+      [97,"Al-Qadr","القدر","The Power",5,"Meccan"],[98,"Al-Bayyinah","البينة","The Clear Proof",8,"Medinan"],
+      [99,"Az-Zalzalah","الزلزلة","The Earthquake",8,"Medinan"],[100,"Al-Adiyat","العاديات","The Courser",11,"Meccan"],
+      [101,"Al-Qari'ah","القارعة","The Calamity",11,"Meccan"],[102,"At-Takathur","التكاثر","Rivalry in World Increase",8,"Meccan"],
+      [103,"Al-Asr","العصر","The Declining Day",3,"Meccan"],[104,"Al-Humazah","الهمزة","The Traducer",9,"Meccan"],
+      [105,"Al-Fil","الفيل","The Elephant",5,"Meccan"],[106,"Quraysh","قريش","Quraysh",4,"Meccan"],
+      [107,"Al-Ma'un","الماعون","Small Kindnesses",7,"Meccan"],[108,"Al-Kawthar","الكوثر","The Abundance",3,"Meccan"],
+      [109,"Al-Kafirun","الكافرون","The Disbelievers",6,"Meccan"],[110,"An-Nasr","النصر","Divine Support",3,"Medinan"],
+      [111,"Al-Masad","المسد","The Palm Fibre",5,"Meccan"],[112,"Al-Ikhlas","الإخلاص","The Sincerity",4,"Meccan"],
+      [113,"Al-Falaq","الفلق","The Daybreak",5,"Meccan"],[114,"An-Nas","الناس","Mankind",6,"Meccan"]
     ];
 
     const PARAS = Array.from({ length: 30 }, (_, i) => [
@@ -843,12 +825,39 @@
     ];
 
     const NAMES_99 = [
-      ["الرَّحْمَنُ","Ar-Rahman","আর-রহমান","The Most Merciful"],["الرَّحِيمُ","Ar-Rahim","আর-রহিম","The Most Compassionate"],
-      ["الْمَلِكُ","Al-Malik","আল-মালিক","The King"],["الْقُدُّوسُ","Al-Quddus","আল-কুদ্দুস","The Most Holy"],
-      ["السَّلَامُ","As-Salam","আস-সালাম","The Source of Peace"],["الْمُؤْمِنُ","Al-Mu'min","আল-মু'মিন","The Giver of Faith"],
-      ["الْمُهَيْمِنُ","Al-Muhaymin","আল-মুহাইমিন","The Guardian"],["الْعَزِيزُ","Al-Aziz","আল-আযিয","The Almighty"],
-      ["الْجَبَّارُ","Al-Jabbar","আল-জাব্বার","The Compeller"],["الْخَالِقُ","Al-Khaliq","আল-খালিক","The Creator"],
-      ["الْغَفَّارُ","Al-Ghaffar","আল-গাফফার","The Great Forgiver"],["الرَّزَّاقُ","Ar-Razzaq","আর-রাযযাক","The Provider"]
+      ["الرَّحْمَنُ","Ar-Rahman","The Most Merciful"],["الرَّحِيمُ","Ar-Rahim","The Most Compassionate"],["الْمَلِكُ","Al-Malik","The King"],
+      ["الْقُدُّوسُ","Al-Quddus","The Most Holy"],["السَّلَامُ","As-Salam","The Source of Peace"],["الْمُؤْمِنُ","Al-Mu'min","The Giver of Faith"],
+      ["الْمُهَيْمِنُ","Al-Muhaymin","The Guardian"],["الْعَزِيزُ","Al-Aziz","The Almighty"],["الْجَبَّارُ","Al-Jabbar","The Compeller"],
+      ["الْمُتَكَبِّرُ","Al-Mutakabbir","The Supreme"],["الْخَالِقُ","Al-Khaliq","The Creator"],["الْبَارِئُ","Al-Bari","The Originator"],
+      ["الْمُصَوِّرُ","Al-Musawwir","The Fashioner"],["الْغَفَّارُ","Al-Ghaffar","The Great Forgiver"],["الْقَهَّارُ","Al-Qahhar","The Irresistible"],
+      ["الْوَهَّابُ","Al-Wahhab","The Bestower"],["الرَّزَّاقُ","Ar-Razzaq","The Provider"],["الْفَتَّاحُ","Al-Fattah","The Opener"],
+      ["الْعَلِيمُ","Al-Alim","The All-Knowing"],["الْقَابِضُ","Al-Qabid","The Withholder"],["الْبَاسِطُ","Al-Basit","The Extender"],
+      ["الْخَافِضُ","Al-Khafid","The Abaser"],["الرَّافِعُ","Ar-Rafi","The Exalter"],["الْمُعِزُّ","Al-Mu'izz","The Giver of Honour"],
+      ["الْمُذِلُّ","Al-Mudhill","The Humiliator"],["السَّمِيعُ","As-Sami","The All-Hearing"],["الْبَصِيرُ","Al-Basir","The All-Seeing"],
+      ["الْحَكَمُ","Al-Hakam","The Judge"],["الْعَدْلُ","Al-Adl","The Utterly Just"],["اللَّطِيفُ","Al-Latif","The Subtly Kind"],
+      ["الْخَبِيرُ","Al-Khabir","The All-Aware"],["الْحَلِيمُ","Al-Halim","The Most Forbearing"],["الْعَظِيمُ","Al-Azim","The Magnificent"],
+      ["الْغَفُورُ","Al-Ghafur","The All-Forgiving"],["الشَّكُورُ","Ash-Shakur","The Most Appreciative"],["الْعَلِيُّ","Al-Ali","The Most High"],
+      ["الْكَبِيرُ","Al-Kabir","The Most Great"],["الْحَفِيظُ","Al-Hafiz","The Preserver"],["الْمُقِيتُ","Al-Muqit","The Sustainer"],
+      ["الْحَسِيبُ","Al-Hasib","The Reckoner"],["الْجَلِيلُ","Al-Jalil","The Majestic"],["الْكَرِيمُ","Al-Karim","The Most Generous"],
+      ["الرَّقِيبُ","Ar-Raqib","The Watchful"],["الْمُجِيبُ","Al-Mujib","The Responsive"],["الْوَاسِعُ","Al-Wasi","The All-Encompassing"],
+      ["الْحَكِيمُ","Al-Hakim","The All-Wise"],["الْوَدُودُ","Al-Wadud","The Most Loving"],["الْمَجِيدُ","Al-Majid","The Most Glorious"],
+      ["الْبَاعِثُ","Al-Ba'ith","The Resurrector"],["الشَّهِيدُ","Ash-Shahid","The Witness"],["الْحَقُّ","Al-Haqq","The Absolute Truth"],
+      ["الْوَكِيلُ","Al-Wakil","The Trustee"],["الْقَوِيُّ","Al-Qawiyy","The All-Strong"],["الْمَتِينُ","Al-Matin","The Firm"],
+      ["الْوَلِيُّ","Al-Waliyy","The Protecting Friend"],["الْحَمِيدُ","Al-Hamid","The Praiseworthy"],["الْمُحْصِي","Al-Muhsi","The Appraiser"],
+      ["الْمُبْدِئُ","Al-Mubdi","The Originator of All"],["الْمُعِيدُ","Al-Mu'id","The Restorer"],["الْمُحْيِي","Al-Muhyi","The Giver of Life"],
+      ["الْمُمِيتُ","Al-Mumit","The Bringer of Death"],["الْحَيُّ","Al-Hayy","The Ever-Living"],["الْقَيُّومُ","Al-Qayyum","The Self-Subsisting"],
+      ["الْوَاجِدُ","Al-Wajid","The Perceiver"],["الْمَاجِدُ","Al-Majid","The Illustrious"],["الْوَاحِدُ","Al-Wahid","The One"],
+      ["الْأَحَدُ","Al-Ahad","The Unique"],["الصَّمَدُ","As-Samad","The Eternal Refuge"],["الْقَادِرُ","Al-Qadir","The Capable"],
+      ["الْمُقْتَدِرُ","Al-Muqtadir","The All-Powerful"],["الْمُقَدِّمُ","Al-Muqaddim","The Expediter"],["الْمُؤَخِّرُ","Al-Mu'akhkhir","The Delayer"],
+      ["الْأَوَّلُ","Al-Awwal","The First"],["الْآخِرُ","Al-Akhir","The Last"],["الظَّاهِرُ","Az-Zahir","The Manifest"],
+      ["الْبَاطِنُ","Al-Batin","The Hidden"],["الْوَالِي","Al-Wali","The Governor"],["الْمُتَعَالِي","Al-Muta'ali","The Most Exalted"],
+      ["الْبَرُّ","Al-Barr","The Source of Goodness"],["التَّوَّابُ","At-Tawwab","The Ever-Pardoning"],["الْمُنْتَقِمُ","Al-Muntaqim","The Avenger"],
+      ["الْعَفُوُّ","Al-Afuww","The Pardoner"],["الرَّؤُوفُ","Ar-Ra'uf","The Most Kind"],["مَالِكُ الْمُلْكِ","Malik-ul-Mulk","Master of the Kingdom"],
+      ["ذُو الْجَلَالِ وَالْإِكْرَامِ","Dhul-Jalali wal-Ikram","Lord of Majesty & Honour"],["الْمُقْسِطُ","Al-Muqsit","The Equitable"],["الْجَامِعُ","Al-Jami","The Gatherer"],
+      ["الْغَنِيُّ","Al-Ghaniyy","The Self-Sufficient"],["الْمُغْنِي","Al-Mughni","The Enricher"],["الْمَانِعُ","Al-Mani","The Preventer"],
+      ["الضَّارُّ","Ad-Darr","The Distresser"],["النَّافِعُ","An-Nafi","The Benefactor"],["النُّورُ","An-Nur","The Light"],
+      ["الْهَادِي","Al-Hadi","The Guide"],["الْبَدِيعُ","Al-Badi","The Incomparable Originator"],["الْبَاقِي","Al-Baqi","The Everlasting"],
+      ["الْوَارِثُ","Al-Warith","The Inheritor"],["الرَّشِيدُ","Ar-Rashid","The Guide to Right Path"],["الصَّبُورُ","As-Sabur","The Most Patient"]
     ];
 
     let audioEl = new Audio();
@@ -965,13 +974,13 @@
       };
     }
 
-    async function fetchRemoteContent() {
+    async function fetchRemoteContent(force = false) {
       try {
-        const res = await fetch(`${GH_RAW_URL}?v=${Math.floor(Date.now() / 30000)}`);
+        const res = await fetch(`${GH_RAW_URL}?v=${force ? Date.now() : Math.floor(Date.now() / 30000)}`);
         if (!res.ok) return;
         const data = await res.json();
         if (!data || typeof data !== 'object') return;
-        if (data.updatedAt && data.updatedAt === state.admin.remoteUpdatedAt) return;
+        if (!force && data.updatedAt && data.updatedAt === state.admin.remoteUpdatedAt) return;
         const ov = data.overrides || {};
         state.admin.pinnedBanner = {
           enabled: !!ov.bannerEnabled,
@@ -987,10 +996,7 @@
           ref: ov.verseRef || ''
         };
         if (ov.donateBox && typeof ov.donateBox === 'object') {
-          state.admin.donateBox = {
-            ...DEFAULT_STATE.admin.donateBox,
-            ...ov.donateBox
-          };
+          state.admin.donateBox = { ...DEFAULT_STATE.admin.donateBox, ...ov.donateBox };
         }
         if (ov.offsets && typeof ov.offsets === 'object') {
           state.admin.adjustments = { ...DEFAULT_STATE.admin.adjustments, ...ov.offsets };
@@ -1003,7 +1009,7 @@
       } catch {}
     }
 
-    // ---------- Automatic Client Location (GPS -> IP Geolocation Fallback) ----------
+    // ---------- Automatic Client Location (Native Capacitor GPS -> Browser GPS -> IP Geolocation) ----------
     async function resolveReverseGeocode(lat, lng) {
       const url = (lat != null && lng != null)
         ? `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}&localityLanguage=en`
@@ -1046,7 +1052,7 @@
             state.lng = Math.round(g.longitude * 10000) / 10000;
             state.locationMode = 'coords';
             state.locationSource = 'ip';
-            const city = g.city || g.locality || g.principalSubdivision || 'Madrid';
+            const city = g.city || g.locality || g.principalSubdivision || 'Makkah';
             const country = g.countryName || '';
             state.city = city;
             state.country = country;
@@ -1059,9 +1065,9 @@
           }
         } catch {}
         if (!state.city || state.city === 'Detecting…') {
-          state.city = 'Madrid';
-          state.country = 'Spain';
-          state.locationLabel = 'Madrid, Spain';
+          state.city = 'Makkah';
+          state.country = 'Saudi Arabia';
+          state.locationLabel = 'Makkah, Saudi Arabia';
         }
         saveState();
         ui.gpsLoading = false;
@@ -1216,7 +1222,7 @@
         const [arJ, bnJ, enJ] = await Promise.all([arRes.json(), bnRes.json(), enRes.json()]);
         ui.paraData = {
           number: num,
-          ayahs: (arJ.data.ayahs || []).slice(0, 35).map((a, idx) => ({
+          ayahs: (arJ.data.ayahs || []).map((a, idx) => ({
             surahName: a.surah?.englishName || '',
             surahNum: a.surah?.number || 1,
             n: a.numberInSurah,
@@ -1248,10 +1254,7 @@
         }));
       } catch {
         ui.ramadanData = Array.from({ length: 30 }, (_, i) => ({
-          day: i + 1,
-          date: `Ramadan ${i + 1}`,
-          suhoor: '05:12',
-          iftar: '18:24'
+          day: i + 1, date: `Ramadan ${i + 1}`, suhoor: '05:12', iftar: '18:24'
         }));
       } finally {
         ui.ramadanLoading = false;
@@ -1274,11 +1277,7 @@
         }));
       } catch {
         ui.hijriDays = Array.from({ length: 30 }, (_, i) => ({
-          gDay: i + 1,
-          weekday: '',
-          hDay: String(((i + 14) % 30) + 1),
-          hMonth: 'Hijri',
-          hYear: '1448'
+          gDay: i + 1, weekday: '', hDay: String(((i + 14) % 30) + 1), hMonth: 'Hijri', hYear: '1448'
         }));
       } finally {
         ui.hijriLoading = false;
@@ -1288,7 +1287,7 @@
 
     async function publishRemoteContent(commitMsg) {
       const tok = (state.admin.ownerToken || '').trim();
-      if (!tok || tok === 'preview-admin') return { localOnly: true };
+      if (!tok) throw new Error('Owner token required');
       let sha = null;
       const getRes = await fetch(`${GH_API_FILE}?ref=${encodeURIComponent(GH_BRANCH)}&t=${Date.now()}`, {
         headers: {
@@ -1339,27 +1338,19 @@
     function kaabaIllustrationSvg(aligned = false) {
       return `
         <svg viewBox="0 0 64 64" class="w-11 h-11 drop-shadow-md" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <!-- Soft golden halo when aligned -->
           ${aligned ? '<circle cx="32" cy="32" r="30" fill="#E9C672" fill-opacity="0.22"/>' : ''}
-          <!-- White Marble Hatim / Mataf Base -->
           <ellipse cx="32" cy="52" rx="22" ry="6.5" fill="#E8ECEA"/>
           <ellipse cx="32" cy="51.2" rx="19" ry="5" fill="#FFFFFF"/>
-          <!-- Kaaba Main Cube (Isometric 3D) -->
           <polygon points="32,12 52,20 32,28 12,20" fill="#2A2E30"/>
           <polygon points="12,20 32,28 32,51 12,43" fill="#171B1D"/>
           <polygon points="52,20 32,28 32,51 52,43" fill="#0C0F11"/>
-          <!-- Gold Hizam Calligraphy Band -->
           <polygon points="12,26 32,34 32,38.5 12,30.5" fill="#E9C672"/>
           <polygon points="52,26 32,34 32,38.5 52,30.5" fill="#C49A3D"/>
-          <!-- Decorative Gold Medallions -->
           <circle cx="19" cy="37" r="1.4" fill="#E9C672"/>
           <circle cx="25.5" cy="39.5" r="1.4" fill="#E9C672"/>
-          <!-- Bab al-Kaaba (Gold Door) on Right Face -->
           <polygon points="39,37 45.5,34.4 45.5,45.2 39,47.8" fill="#E9C672"/>
           <polygon points="40.3,38 44.3,36.4 44.3,44.4 40.3,46" fill="#9E7621"/>
-          <!-- Gold Mizab (Roof Spout) -->
           <path d="M22 16 L18 14.5" stroke="#E9C672" stroke-width="2" stroke-linecap="round"/>
-          <!-- Kiswah Drape Highlights -->
           <path d="M32 28 L32 51" stroke="#3A4042" stroke-width="0.8"/>
           <polygon points="32,12 52,20 32,28 12,20" stroke="#E9C672" stroke-opacity="0.45" stroke-width="0.9"/>
         </svg>
@@ -1405,7 +1396,6 @@
 
       return `
         <div class="screen-enter flex flex-col gap-4">
-          <!-- Slightly Lowered Two-Color YouMuslim Header (No Pro Badge) -->
           <header class="mt-2 pt-2 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 min-w-0">
               <div class="hero-grad flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl shadow-md" style="border:1px solid rgba(233,198,114,0.45);">
@@ -1415,7 +1405,7 @@
                 <div class="text-[21px] font-extrabold leading-none tracking-tight">
                   <span style="color:var(--word-you);">You</span><span style="color:var(--word-muslim);">Muslim</span>
                 </div>
-                <button onclick="autoDetectLocation(false)" class="press mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--dim)] max-w-[185px]">
+                <button onclick="autoDetectLocation(false)" class="press mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--dim)] max-w-[195px]">
                   <i data-lucide="map-pin" class="w-3 h-3 shrink-0 text-[var(--gold)]"></i>
                   <span class="truncate">${escapeHtml(ui.gpsLoading ? 'Updating GPS…' : state.locationLabel)}</span>
                   <i data-lucide="refresh-cw" class="w-2.5 h-2.5 shrink-0 ${ui.gpsLoading ? 'animate-spin' : ''}"></i>
@@ -1433,7 +1423,6 @@
             </div>
           </header>
 
-          <!-- Admin Pinned Banner (if active) -->
           ${adm.pinnedBanner.enabled && (adm.pinnedBanner.title || adm.pinnedBanner.message) ? `
             <section class="card flex items-start gap-3 p-3.5" style="border-color: rgba(233,198,114,0.55);">
               <span class="gold-grad flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-[#14221b]">
@@ -1446,7 +1435,6 @@
             </section>
           ` : ''}
 
-          <!-- Flagship Next Prayer Hero Card -->
           <section class="hero-grad gold-frame relative overflow-hidden rounded-[26px] p-5 text-white">
             <div class="star-pattern absolute inset-0 opacity-60 pointer-events-none"></div>
             <div class="relative flex flex-col gap-4">
@@ -1482,7 +1470,6 @@
                 </div>
               </div>
 
-              <!-- 5-Waqt Mini Strip -->
               <div class="grid grid-cols-5 gap-1 rounded-2xl bg-black/25 p-1.5 border border-white/10">
                 ${FIVE_WAQT.map(pk => {
                   const isN = !next.tomorrow && next.key === pk;
@@ -1497,7 +1484,6 @@
             </div>
           </section>
 
-          <!-- Balanced 4x2 Quick Tools Bento Grid -->
           <section class="card p-3.5">
             <div class="grid grid-cols-4 gap-2">
               ${quickTools.map(qt => `
@@ -1511,7 +1497,6 @@
             </div>
           </section>
 
-          <!-- Today's Prayers with Sound / Silent Toggle Right Beside Each 5-Waqt Time -->
           <section class="card overflow-hidden">
             <div class="flex items-center justify-between px-4 pt-4 pb-2.5">
               <div>
@@ -1555,7 +1540,6 @@
             </ul>
           </section>
 
-          <!-- Verse of the Day -->
           <section class="hero-grad gold-frame relative overflow-hidden rounded-[24px] p-5 text-center text-white">
             <div class="star-pattern absolute inset-0 opacity-45 pointer-events-none"></div>
             <div class="relative">
@@ -1568,7 +1552,6 @@
             </div>
           </section>
 
-          <!-- Admin-Controlled Donate Box (Directly Below Verse of the Day — Shown ONLY When Activated by Admin) -->
           ${donate.enabled && (donate.title || donate.text || donate.photo || donate.link) ? `
             <section class="card overflow-hidden" style="border-color: rgba(233,198,114,0.65); box-shadow: 0 12px 30px -14px rgba(184,140,50,0.38);">
               ${donate.photo ? `
@@ -1602,7 +1585,6 @@
             </section>
           ` : ''}
 
-          <!-- Published Admin Posts -->
           ${publishedPosts.length ? `
             <section class="flex flex-col gap-3">
               <h2 class="text-sm font-extrabold uppercase tracking-wider text-[var(--gold)] px-1">${t('fromApp')}</h2>
@@ -1656,7 +1638,7 @@
                           <button onclick="toggleAudio('${aid}','https://cdn.islamic.network/quran/audio/128/ar.alafasy/${a.globalNum}.mp3')" class="press flex h-8 w-8 items-center justify-center rounded-full ${playing ? 'gold-grad text-[#14221b]' : 'bg-[var(--surface-alt)] text-[var(--accent)]'}">
                             <i data-lucide="${playing ? 'pause' : 'play'}" class="w-3.5 h-3.5"></i>
                           </button>
-                          <button onclick="toggleBookmark(${ui.activeSurah},${a.n},'${escapeHtml(s.name)}')" class="press flex h-8 w-8 items-center justify-center rounded-full bg-[var(--surface-alt)] text-[var(--gold)]">
+                          <button onclick="toggleBookmark(${ui.activeSurah},${a.n})" class="press flex h-8 w-8 items-center justify-center rounded-full bg-[var(--surface-alt)] text-[var(--gold)]">
                             <i data-lucide="${bm ? 'bookmark-check' : 'bookmark'}" class="w-4 h-4"></i>
                           </button>
                         </div>
@@ -1769,11 +1751,10 @@
               </p>
             </div>
             <span class="rounded-full px-3 py-1 text-[11px] font-bold ${ui.qiblaLive ? 'bg-[var(--accent-soft)] text-[var(--accent)]' : 'bg-[var(--surface-alt)] text-[var(--dim)]'}">
-              ${ui.qiblaLive ? t('liveActive') : 'Interactive'}
+              ${ui.qiblaLive ? t('liveActive') : 'Bearing'}
             </span>
           </div>
 
-          <!-- Top-of-Phone Indicator -->
           <div class="flex flex-col items-center -mb-2">
             <span class="gold-grad inline-flex items-center gap-1 rounded-full px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#14221b] shadow">
               <i data-lucide="arrow-up" class="w-3 h-3"></i> ${t('topOfPhone')}
@@ -1781,11 +1762,9 @@
             <span class="h-0 w-0 border-x-[7px] border-t-[9px] border-x-transparent border-t-[#b88c32]"></span>
           </div>
 
-          <!-- Rotating Compass with Detailed Holy Kaaba Picture -->
           <div class="card relative flex h-72 w-72 items-center justify-center rounded-full border-2 transition-all ${aligned ? 'border-[var(--gold)] shadow-[0_0_0_6px_rgba(233,198,114,0.28)]' : ''}">
             <div class="star-pattern absolute inset-0 rounded-full opacity-30"></div>
 
-            <!-- Rotating Cardinal Dial (N/E/S/W) -->
             <div class="absolute inset-0 transition-transform duration-150" style="transform: rotate(${-heading}deg);">
               <span class="absolute top-3 left-1/2 -translate-x-1/2 text-xs font-extrabold text-rose-600">N</span>
               <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-[var(--dim)]">E</span>
@@ -1794,7 +1773,6 @@
               <div class="absolute inset-4 rounded-full border border-[var(--gold)]/30"></div>
             </div>
 
-            <!-- Qibla Needle + Detailed Holy Kaaba Picture -->
             <div class="absolute inset-0 transition-transform duration-150" style="transform: rotate(${qiblaAngle}deg);">
               <div class="absolute top-1 left-1/2 -translate-x-1/2 flex flex-col items-center">
                 <div class="flex h-13 w-13 items-center justify-center rounded-2xl p-0.5 transition-transform duration-150 ${aligned ? 'ring-2 ring-[var(--gold-bright)] bg-[var(--accent-deep)]/90 shadow-[0_0_18px_rgba(233,198,114,0.75)]' : 'bg-[var(--surface)]/90 ring-1 ring-[var(--gold)]/60 shadow-md'}" style="transform: rotate(${-qiblaAngle}deg);">
@@ -1805,7 +1783,6 @@
               </div>
             </div>
 
-            <!-- Center Pivot & Degree Readout -->
             <div class="relative z-10 flex flex-col items-center mt-24">
               <span class="text-xl font-extrabold tabular-nums">${Math.round(bearing)}°</span>
               <span class="text-[10px] font-semibold text-[var(--dim)]">Qibla Bearing</span>
@@ -1813,31 +1790,28 @@
             <span class="absolute top-1/2 left-1/2 z-10 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full gold-grad border-2 border-[var(--surface)]"></span>
           </div>
 
-          <!-- Alignment Guidance Banner -->
           <div class="w-full rounded-[20px] p-4 text-center ${aligned ? 'hero-grad gold-frame text-white' : 'card'}">
             ${aligned ? `
               <p class="text-base font-extrabold text-[var(--gold-bright)]">✓ ${t('facingQibla')}</p>
-              <p class="mt-0.5 text-xs text-white/85">The Holy Kaaba picture is straight ahead at the top of your phone.</p>
+              <p class="mt-0.5 text-xs text-white/85">The Holy Kaaba is straight ahead at the top of your phone.</p>
             ` : `
               <p class="text-base font-extrabold">${rel > 0 ? t('turnRight') : t('turnLeft')} ${Math.round(Math.abs(rel))}°</p>
-              <p class="mt-0.5 text-xs text-[var(--dim)]">Turn until the Holy Kaaba aligns with the top of your phone.</p>
+              <p class="mt-0.5 text-xs text-[var(--dim)]">Hold phone flat and turn until the Holy Kaaba aligns with the top.</p>
             `}
           </div>
 
-          <!-- Desktop Preview Rotation Slider + Live Sensor Button -->
           <div class="card w-full p-4 flex flex-col gap-3">
-            <div class="flex items-center justify-between text-xs font-bold">
-              <span>${t('simRotation')}</span>
-              <span class="tabular-nums text-[var(--gold)]">${Math.round(heading)}°</span>
-            </div>
-            <input type="range" min="0" max="359" value="${Math.round(heading)}" oninput="ui.qiblaHeading=Number(this.value);render();" class="pro-slider w-full" />
             <div class="flex gap-2">
               <button onclick="enableLiveCompass()" class="press hero-grad flex-1 rounded-full py-2.5 text-xs font-bold text-white">${t('enableCompass')}</button>
               <button onclick="autoDetectLocation(false)" class="press rounded-full border border-[var(--gold)] px-4 py-2.5 text-xs font-bold text-[var(--text)]">${t('detectGps')}</button>
             </div>
+            <div class="flex items-center justify-between text-[11px] font-semibold text-[var(--dim)]">
+              <span>${t('simRotation')}</span>
+              <span class="tabular-nums text-[var(--gold)]">${Math.round(heading)}°</span>
+            </div>
+            <input type="range" min="0" max="359" value="${Math.round(heading)}" oninput="ui.qiblaHeading=Number(this.value);render();" class="pro-slider w-full" />
           </div>
 
-          <!-- Distance & Coordinates -->
           <div class="grid w-full grid-cols-2 gap-3">
             <div class="hero-grad gold-frame rounded-[20px] p-4 text-white">
               <p class="text-[10px] font-bold uppercase tracking-wider text-white/75">${t('distMakkah')}</p>
@@ -1883,12 +1857,23 @@
       `;
     }
 
-    function renderPlay() {
+    function playPrayerTimesVoice() {
       const timings = getAdjustedTimings();
+      const text = `Today's prayer times for ${state.locationLabel}. Fajr ${timings.Fajr}, Dhuhr ${timings.Dhuhr}, Asr ${timings.Asr}, Maghrib ${timings.Maghrib}, Isha ${timings.Isha}.`;
+      speakText(t('playTimes'), text);
+    }
+
+    function playVerseVoice() {
       const verse = VERSES_OF_DAY[0];
-      const timesSpeech = `Today's prayer times for ${state.locationLabel}. Fajr ${timings.Fajr}, Dhuhr ${timings.Dhuhr}, Asr ${timings.Asr}, Maghrib ${timings.Maghrib}, Isha ${timings.Isha}.`;
-      const verseSpeech = `Verse of the day. ${verse.meaningEn}. ${verse.ref}.`;
-      const guideSpeech = GUIDE_STEPS.map(s => `${s.title}. ${s.body}`).join(' ');
+      speakText(t('playVerse'), `Verse of the day. ${verse.meaningEn}. ${verse.ref}.`);
+    }
+
+    function playGuideVoice() {
+      speakText(t('playGuide'), GUIDE_STEPS.map(s => `${s.title}. ${s.body}`).join(' '));
+    }
+
+    function renderPlay() {
+      const verse = VERSES_OF_DAY[0];
       return `
         <div class="screen-enter flex flex-col gap-4">
           <div>
@@ -1907,7 +1892,7 @@
               <h2 class="text-base font-extrabold">${t('playTimes')}</h2>
               <p class="text-xs text-[var(--dim)] mt-0.5">${escapeHtml(state.locationLabel)}</p>
             </div>
-            <button onclick='speakText(${JSON.stringify(t("playTimes"))}, ${JSON.stringify(timesSpeech)})' class="press gold-grad inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-extrabold text-[#14221b]">
+            <button onclick="playPrayerTimesVoice()" class="press gold-grad inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-extrabold text-[#14221b]">
               <i data-lucide="play" class="w-3.5 h-3.5"></i> ${t('playBtn')}
             </button>
           </section>
@@ -1916,16 +1901,16 @@
               <h2 class="text-base font-extrabold">${t('playVerse')}</h2>
               <p class="text-xs text-[var(--dim)] mt-0.5">${escapeHtml(verse.ref)}</p>
             </div>
-            <button onclick='speakText(${JSON.stringify(t("playVerse"))}, ${JSON.stringify(verseSpeech)})' class="press gold-grad inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-extrabold text-[#14221b]">
+            <button onclick="playVerseVoice()" class="press gold-grad inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-extrabold text-[#14221b]">
               <i data-lucide="play" class="w-3.5 h-3.5"></i> ${t('playBtn')}
             </button>
           </section>
           <section class="card p-4 flex items-center justify-between gap-3">
             <div>
               <h2 class="text-base font-extrabold">${t('playGuide')}</h2>
-              <p class="text-xs text-[var(--dim)] mt-0.5">Step-by-step recitation & instructions</p>
+              <p class="text-xs text-[var(--dim)] mt-0.5">Step-by-step recitation &amp; instructions</p>
             </div>
-            <button onclick='speakText(${JSON.stringify(t("playGuide"))}, ${JSON.stringify(guideSpeech)})' class="press gold-grad inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-extrabold text-[#14221b]">
+            <button onclick="playGuideVoice()" class="press gold-grad inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-extrabold text-[#14221b]">
               <i data-lucide="play" class="w-3.5 h-3.5"></i> ${t('playBtn')}
             </button>
           </section>
@@ -2098,9 +2083,8 @@
               <div class="card p-3.5 text-center">
                 <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[var(--gold-soft)] text-[10px] font-extrabold text-[var(--gold)]">${idx + 1}</span>
                 <p class="font-arabic mt-1 text-2xl text-[var(--accent)]" dir="rtl">${n[0]}</p>
-                <p class="text-xs font-extrabold mt-0.5">${n[1]}</p>
-                <p class="font-bn text-[11px] text-[var(--dim)]">${n[2]}</p>
-                <p class="text-[11px] text-[var(--dim)]">${n[3]}</p>
+                <p class="text-xs font-extrabold mt-0.5">${escapeHtml(n[1])}</p>
+                <p class="text-[11px] text-[var(--dim)] mt-0.5">${escapeHtml(n[2])}</p>
               </div>
             `).join('')}
           </div>
@@ -2120,7 +2104,7 @@
                     <div class="text-sm font-bold">${escapeHtml(b.surahName)}</div>
                     <div class="text-xs text-[var(--dim)]">Surah ${b.surah} · Ayah ${b.ayah}</div>
                   </button>
-                  <button onclick="toggleBookmark(${b.surah},${b.ayah},'${escapeHtml(b.surahName)}')" class="press text-[var(--dim)] p-2">
+                  <button onclick="toggleBookmark(${b.surah},${b.ayah})" class="press text-[var(--dim)] p-2">
                     <i data-lucide="trash-2" class="w-4 h-4"></i>
                   </button>
                 </div>
@@ -2142,7 +2126,6 @@
         <div class="screen-enter flex flex-col gap-4">
           ${backHeader(t('settings'))}
 
-          <!-- Language Switcher (Instant 7-Language Update) -->
           <section class="card p-4 flex flex-col gap-2">
             <label for="set-lang" class="text-xs font-extrabold uppercase tracking-wider text-[var(--gold)]">${t('appLanguage')}</label>
             <select id="set-lang" onchange="changeLanguage(this.value)" class="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] px-3 py-2.5 text-sm font-semibold outline-none">
@@ -2150,7 +2133,6 @@
             </select>
           </section>
 
-          <!-- Dark Mode & Theme Colour -->
           <section class="card p-4 flex flex-col gap-3">
             <div class="flex items-center justify-between">
               <span class="text-sm font-bold">${t('darkMode')}</span>
@@ -2167,7 +2149,6 @@
             </div>
           </section>
 
-          <!-- Automatic 15s Adhan Settings -->
           <section class="card p-4 flex flex-col gap-3">
             <div class="flex items-center justify-between">
               <div>
@@ -2184,7 +2165,6 @@
             <button onclick="playAdhan15s(pName('Fajr'))" class="press gold-grad rounded-full py-2.5 text-xs font-extrabold text-[#14221b]">${t('testAdhan')}</button>
           </section>
 
-          <!-- Location & Calculation Method -->
           <section class="card p-4 flex flex-col gap-3">
             <div class="flex items-center justify-between">
               <span class="text-xs font-extrabold uppercase tracking-wider text-[var(--gold)]">${t('locationTitle')}</span>
@@ -2281,12 +2261,11 @@
                 <i data-lucide="lock" class="w-5 h-5"></i>
               </div>
               <p class="text-xs leading-relaxed text-[var(--dim)]">
-                Only the owner of <strong>${GH_OWNER}/${GH_REPO}</strong> can sign in with a GitHub Fine-Grained Token (Contents: Read &amp; Write). Regular users cannot create accounts or edit anything.<br/>
-                <span class="text-[11px] text-[var(--gold)]">(In this live preview, enter <strong>preview-admin</strong> to test.)</span>
+                Only the owner of <strong>${GH_OWNER}/${GH_REPO}</strong> can sign in with a GitHub Fine-Grained Token (Contents: Read &amp; Write). Regular users cannot create accounts or edit anything.
               </p>
-              <input id="adm-token-input" type="password" placeholder="github_pat_... (or preview-admin)" class="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] px-3.5 py-2.5 text-sm outline-none" />
+              <input id="adm-token-input" type="password" placeholder="github_pat_..." class="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] px-3.5 py-2.5 text-sm outline-none" />
               ${ui.adminError ? `<p class="text-xs font-bold text-rose-600">${escapeHtml(ui.adminError)}</p>` : ''}
-              <button onclick="handleOwnerTokenLogin()" class="press hero-grad rounded-full py-3 text-sm font-bold text-white">Log In as Owner</button>
+              <button onclick="handleOwnerTokenLogin()" ${ui.adminBusy ? 'disabled' : ''} class="press hero-grad rounded-full py-3 text-sm font-bold text-white disabled:opacity-50">${ui.adminBusy ? 'Verifying with GitHub…' : 'Log In as Owner'}</button>
             </section>
           </div>
         `;
@@ -2304,7 +2283,7 @@
           <div class="card flex items-center justify-between gap-2 px-4 py-3">
             <div class="min-w-0">
               <p class="text-xs font-extrabold text-[var(--accent)]">Connected as Owner Admin</p>
-              <p class="text-[11px] text-[var(--dim)] truncate">${adm.ownerToken === 'preview-admin' ? 'Preview Mode (Local)' : `${GH_OWNER}/${GH_REPO} · content.json`}</p>
+              <p class="text-[11px] text-[var(--dim)] truncate">${GH_OWNER}/${GH_REPO} · content.json</p>
             </div>
             <button onclick="state.admin.loggedIn=false;state.admin.ownerToken='';saveState();render();" class="press rounded-full border border-[var(--border)] px-3 py-1.5 text-xs font-bold">${t('logoutBtn')}</button>
           </div>
@@ -2316,7 +2295,6 @@
 
           ${ui.adminTab === 'manual' ? `
             <div class="flex flex-col gap-3.5">
-              <!-- Donate Box Controls (Below Verse of the Day) -->
               <section class="card p-4 flex flex-col gap-2.5" style="border-color: rgba(233,198,114,0.55);">
                 <label class="flex items-center justify-between">
                   <span class="text-sm font-extrabold">Donate Box (Below Verse of the Day)</span>
@@ -2341,7 +2319,6 @@
                 </div>
               </section>
 
-              <!-- Pinned Home Banner -->
               <section class="card p-4 flex flex-col gap-2.5">
                 <label class="flex items-center justify-between">
                   <span class="text-sm font-extrabold">Pinned Home Banner</span>
@@ -2351,7 +2328,6 @@
                 <textarea id="adm-ban-msg" rows="2" placeholder="Paste announcement text…" class="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] px-3 py-2 text-sm outline-none">${escapeHtml(b.message)}</textarea>
               </section>
 
-              <!-- Custom Verse of the Day -->
               <section class="card p-4 flex flex-col gap-2">
                 <label class="flex items-center justify-between">
                   <span class="text-sm font-extrabold">Custom Verse of the Day</span>
@@ -2364,7 +2340,6 @@
                 <input id="adm-v-ref" value="${escapeHtml(v.ref)}" placeholder="Reference (e.g. Surah 2:286)" class="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] px-3 py-2 text-xs outline-none" />
               </section>
 
-              <!-- Prayer Time Adjustments -->
               <section class="card p-4 flex flex-col gap-2">
                 <h3 class="text-sm font-extrabold">Prayer Time Offsets (min)</h3>
                 <div class="grid grid-cols-5 gap-1.5">
@@ -2377,13 +2352,12 @@
                 </div>
               </section>
 
-              <!-- Custom Footer -->
               <section class="card p-4 flex flex-col gap-2">
                 <h3 class="text-sm font-extrabold">Custom Home Footer</h3>
                 <input id="adm-footer" value="${escapeHtml(adm.customFooter)}" placeholder="Optional custom footer note…" class="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] px-3 py-2 text-xs outline-none" />
               </section>
 
-              <button onclick="saveAdminManualEdits()" class="press hero-grad rounded-full py-3.5 text-sm font-extrabold text-white shadow-lg">${t('saveAllAdmin')}</button>
+              <button onclick="saveAdminManualEdits()" ${ui.adminBusy ? 'disabled' : ''} class="press hero-grad rounded-full py-3.5 text-sm font-extrabold text-white shadow-lg disabled:opacity-50">${ui.adminBusy ? 'Publishing live…' : t('saveAllAdmin')}</button>
             </div>
           ` : `
             <div class="flex flex-col gap-3">
@@ -2398,7 +2372,7 @@
                   <input id="adm-post-pub" type="checkbox" ${editPost ? (editPost.published ? 'checked' : '') : 'checked'} class="h-4 w-4 accent-[#0b4a38]" />
                   Published (visible on Home)
                 </label>
-                <button onclick="saveAdminPost()" class="press hero-grad rounded-full py-2.5 text-sm font-bold text-white">${editPost ? 'Update Post' : 'Publish Post'}</button>
+                <button onclick="saveAdminPost()" ${ui.adminBusy ? 'disabled' : ''} class="press hero-grad rounded-full py-2.5 text-sm font-bold text-white disabled:opacity-50">${ui.adminBusy ? 'Publishing…' : (editPost ? 'Update Post' : 'Publish Post')}</button>
               </section>
 
               ${adm.posts.length ? `
@@ -2432,7 +2406,6 @@
       if (state.moreView === 'contact') return renderContact();
       if (state.moreView === 'admin') return renderAdmin();
 
-      // Contact & Support placed directly below Settings; NO visible Admin button for normal users
       const items = [
         { view: 'guide', label: t('prayerGuide'), hint: t('prayerGuideHint'), icon: 'book-marked' },
         { view: 'tasbih', label: t('tasbih'), hint: t('tasbihHint'), icon: 'sparkles' },
@@ -2461,7 +2434,7 @@
               </button>
             `).join('')}
           </div>
-          <!-- Hidden Owner Admin Unlock: Tap 5 times within 3 seconds -->
+          <!-- Hidden Owner Admin Unlock: Tap this bottom footer text 5 times within 3 seconds -->
           <button type="button" onclick="handleSecretAdminTap()" class="w-full py-2 text-center text-[11px] text-[var(--dim)] select-none">
             YouMuslim · Prayer times by Aladhan · Quran via AlQuran Cloud
           </button>
@@ -2486,14 +2459,18 @@
     }
 
     function copyContactEmail() {
-      const ta = document.createElement('textarea');
-      ta.value = 'contact@setupclub.com';
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); } catch {}
-      document.body.removeChild(ta);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText('contact@setupclub.com').catch(() => {});
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = 'contact@setupclub.com';
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch {}
+        document.body.removeChild(ta);
+      }
       const btn = document.getElementById('copy-email-btn');
       if (btn) btn.innerHTML = '<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i> Copied!';
       if (window.lucide) window.lucide.createIcons();
@@ -2502,25 +2479,14 @@
 
     async function handleOwnerTokenLogin() {
       const tok = (document.getElementById('adm-token-input')?.value || '').trim();
-      if (!tok) {
-        ui.adminError = 'Enter your GitHub Fine-Grained Token (or preview-admin).';
+      if (!tok || (!tok.startsWith('github_pat_') && !tok.startsWith('ghp_'))) {
+        ui.adminError = 'Enter a valid GitHub Fine-Grained Token (github_pat_...).';
         render();
         return;
       }
-      if (tok === 'preview-admin') {
-        state.admin.loggedIn = true;
-        state.admin.ownerToken = 'preview-admin';
-        ui.adminError = '';
-        saveState();
-        showToast('Preview Admin Mode Connected');
-        render();
-        return;
-      }
-      if (!tok.startsWith('github_pat_') && !tok.startsWith('ghp_')) {
-        ui.adminError = 'Invalid token format. Use github_pat_... (or preview-admin in preview).';
-        render();
-        return;
-      }
+      ui.adminBusy = true;
+      ui.adminError = '';
+      render();
       try {
         const res = await fetch(GH_API_REPO, {
           headers: {
@@ -2536,10 +2502,12 @@
         state.admin.ownerToken = tok;
         ui.adminError = '';
         saveState();
+        await fetchRemoteContent(true);
         showToast(`Connected: ${GH_OWNER}/${GH_REPO}`);
-        render();
       } catch (err) {
         ui.adminError = err?.message || 'Could not verify token with GitHub.';
+      } finally {
+        ui.adminBusy = false;
         render();
       }
     }
@@ -2562,7 +2530,7 @@
       const inp = document.getElementById('adm-don-photo');
       if (inp) inp.value = '';
       updateDonatePhotoPreview('');
-      showToast('Photo removed (click Save to apply)');
+      showToast('Photo removed (click Publish to apply)');
     }
 
     function handleDonatePhotoUpload(fileInput) {
@@ -2583,7 +2551,7 @@
           const inp = document.getElementById('adm-don-photo');
           if (inp) inp.value = dataUrl;
           updateDonatePhotoPreview(dataUrl);
-          showToast('Photo ready! Click Save & Update Home Now');
+          showToast('Photo ready! Click Publish Live to All Users');
         };
         img.onerror = () => showToast('Could not read selected image');
         img.src = reader.result;
@@ -2619,13 +2587,18 @@
       });
       state.admin.customFooter = document.getElementById('adm-footer')?.value.trim() || '';
       saveState();
+      ui.adminBusy = true;
+      render();
       try {
-        const res = await publishRemoteContent('Admin: update YouMuslim Donate Box & overrides');
-        showToast(res.published ? 'Published live to all users!' : 'Home updated by Admin!');
+        await publishRemoteContent('Admin: update YouMuslim Donate Box & overrides');
+        showToast('Published live to all users!');
+        ui.adminBusy = false;
+        setTab('home');
       } catch (err) {
-        showToast(err?.message || 'Saved locally (GitHub publish failed)');
+        ui.adminBusy = false;
+        showToast(err?.message || 'GitHub publish failed');
+        render();
       }
-      setTab('home');
     }
 
     async function saveAdminPost() {
@@ -2643,25 +2616,33 @@
         state.admin.posts.unshift({ id: 'p_' + Date.now(), kind, title, arabic, body, published, createdAt: Date.now() });
       }
       saveState();
-      try {
-        const res = await publishRemoteContent('Admin: update YouMuslim posts');
-        showToast(res.published ? 'Post published live to all users!' : 'Post saved!');
-      } catch (err) {
-        showToast(err?.message || 'Saved locally');
-      }
+      ui.adminBusy = true;
       render();
+      try {
+        await publishRemoteContent('Admin: update YouMuslim posts');
+        showToast('Post published live to all users!');
+      } catch (err) {
+        showToast(err?.message || 'GitHub publish failed');
+      } finally {
+        ui.adminBusy = false;
+        render();
+      }
     }
 
     async function deleteAdminPost(id) {
       state.admin.posts = state.admin.posts.filter(p => p.id !== id);
       saveState();
-      try {
-        const res = await publishRemoteContent('Admin: delete YouMuslim post');
-        showToast(res.published ? 'Post deleted & synced!' : 'Post deleted');
-      } catch {
-        showToast('Post deleted locally');
-      }
+      ui.adminBusy = true;
       render();
+      try {
+        await publishRemoteContent('Admin: delete YouMuslim post');
+        showToast('Post deleted & synced to all users!');
+      } catch (err) {
+        showToast(err?.message || 'GitHub sync failed');
+      } finally {
+        ui.adminBusy = false;
+        render();
+      }
     }
 
     function changeLanguage(langId) {
@@ -2691,10 +2672,14 @@
       render();
     }
 
-    function toggleBookmark(surah, ayah, surahName) {
+    function toggleBookmark(surah, ayah) {
       const idx = state.bookmarks.findIndex(b => b.surah === surah && b.ayah === ayah);
-      if (idx >= 0) state.bookmarks.splice(idx, 1);
-      else state.bookmarks.unshift({ surah, ayah, surahName });
+      if (idx >= 0) {
+        state.bookmarks.splice(idx, 1);
+      } else {
+        const meta = SURAHS.find(s => s[0] === surah);
+        state.bookmarks.unshift({ surah, ayah, surahName: meta ? meta[1] : `Surah ${surah}` });
+      }
       saveState();
       render();
     }
@@ -2750,17 +2735,51 @@
       fetchPrayerTimes();
     }
 
-    function enableLiveCompass() {
+    let compassAttached = false;
+    function attachCompassListeners() {
+      if (compassAttached) return;
+      compassAttached = true;
       const handler = e => {
-        if (typeof e.webkitCompassHeading === 'number') { ui.qiblaHeading = e.webkitCompassHeading; ui.qiblaLive = true; if (state.tab === 'qibla') render(); }
-        else if (e.alpha !== null) { ui.qiblaHeading = (360 - e.alpha) % 360; ui.qiblaLive = true; if (state.tab === 'qibla') render(); }
+        let heading = null;
+        if (typeof e.webkitCompassHeading === 'number' && !Number.isNaN(e.webkitCompassHeading)) {
+          heading = e.webkitCompassHeading;
+          ui.qiblaHasAbs = true;
+        } else if (e.type === 'deviceorientationabsolute' || e.absolute === true) {
+          if (typeof e.alpha === 'number') {
+            ui.qiblaHasAbs = true;
+            heading = (360 - e.alpha) % 360;
+          }
+        } else if (!ui.qiblaHasAbs && typeof e.alpha === 'number') {
+          heading = (360 - e.alpha) % 360;
+        }
+        if (heading !== null) {
+          ui.qiblaHeading = heading;
+          ui.qiblaLive = true;
+          if (state.tab === 'qibla') render();
+        }
       };
+      window.addEventListener('deviceorientationabsolute', handler, true);
+      window.addEventListener('deviceorientation', handler, true);
+    }
+
+    function startCompassSilently() {
+      if (typeof DeviceOrientationEvent === 'undefined') return;
+      if (typeof DeviceOrientationEvent.requestPermission === 'function') return;
+      attachCompassListeners();
+    }
+
+    function enableLiveCompass() {
       if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
-        DeviceOrientationEvent.requestPermission().then(r => { if (r === 'granted') window.addEventListener('deviceorientation', handler); }).catch(() => {});
+        DeviceOrientationEvent.requestPermission()
+          .then(r => {
+            if (r === 'granted') { attachCompassListeners(); showToast('Live compass active'); }
+            else showToast('Compass permission denied');
+          })
+          .catch(() => showToast('Compass unavailable'));
       } else {
-        window.addEventListener('deviceorientationabsolute', handler);
+        attachCompassListeners();
+        showToast('Live compass active');
       }
-      showToast('Compass listener active (use slider on desktop)');
     }
 
     // ---------- Main Render ----------
@@ -2785,9 +2804,8 @@
       ];
 
       app.innerHTML = `
-        <!-- 15-Second Adhan Live Banner -->
         ${ui.adhanPlaying ? `
-          <div class="fixed top-3 left-1/2 z-50 w-[calc(100%-24px)] max-w-[406px] -translate-x-1/2">
+          <div class="fixed top-3 left-1/2 z-50 w-[calc(100%-24px)] max-w-[496px] -translate-x-1/2" style="top: max(0.75rem, env(safe-area-inset-top, 0px));">
             <div class="hero-grad gold-frame flex items-center gap-3 rounded-[20px] px-4 py-3 text-white shadow-2xl">
               <span class="gold-grad flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#14221b]">
                 <i data-lucide="bell-ring" class="w-5 h-5"></i>
@@ -2801,12 +2819,11 @@
           </div>
         ` : ''}
 
-        <main class="flex-1 px-4 pt-7 pb-28">
+        <main class="flex-1 px-4 ym-main-pad">
           ${body}
         </main>
 
-        <!-- Frosted Glass Bottom Navigation -->
-        <nav aria-label="Main Navigation" class="fixed bottom-3 left-1/2 z-30 w-[calc(100%-24px)] max-w-[406px] -translate-x-1/2">
+        <nav aria-label="Main Navigation" class="ym-nav-wrap fixed left-1/2 z-30 w-[calc(100%-24px)] max-w-[496px] -translate-x-1/2">
           <div class="frosted-nav grid grid-cols-6 rounded-full p-1.5">
             ${navTabs.map(nt => {
               const active = state.tab === nt.id;
@@ -2832,7 +2849,6 @@
         if (el) el.textContent = formatCountdown(getNextPrayerInfo(timings).remainingMs);
       }
 
-      // Automatic 15-second Adhan at exact prayer minute for enabled prayers
       if (state.adhanEnabled && !ui.adhanPlaying) {
         const now = new Date();
         const curHHMM = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
@@ -2854,7 +2870,7 @@
       applyThemeAndDir();
       render();
       autoDetectLocation(true);
-      fetchRemoteContent();
+      fetchRemoteContent(false);
       setTimeout(() => { document.getElementById('splash')?.classList.add('hide'); }, 650);
     });
   </script>
