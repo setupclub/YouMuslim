@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 
 const target = (process.argv[2] || 'all').toLowerCase();
 const root = process.cwd();
@@ -30,7 +31,13 @@ function setupAndroid() {
     console.log('Removed generated MainActivity.java stub');
   }
 
-  for (const ktFile of ['MainActivity.kt', 'AdhanService.kt', 'BootReceiver.kt', 'YmNativePlugin.java']) {
+  const staleAdhanSvc = path.join(javaPkgDir, 'AdhanService.kt');
+  if (fs.existsSync(staleAdhanSvc)) {
+    fs.unlinkSync(staleAdhanSvc);
+    console.log('Removed unused AdhanService.kt');
+  }
+
+  for (const ktFile of ['MainActivity.kt', 'BootReceiver.kt', 'YmNativePlugin.java']) {
     copyFile(
       path.join(root, 'src/native/android', ktFile),
       path.join(javaPkgDir, ktFile)
@@ -43,26 +50,86 @@ function setupAndroid() {
     path.join(androidDir, 'app/src/main/res/raw/adhan.mp3')
   );
 
-  // 3. Install custom Emerald & Gold You Muslim launcher icons
+  // 3. Install custom Emerald & Gold YouMuslim launcher icons, adaptive XML, notification icon & splash
+  const resDir = path.join(androidDir, 'app/src/main/res');
   const densities = ['mdpi', 'hdpi', 'xhdpi', 'xxhdpi', 'xxxhdpi'];
-  for (const d of densities) {
-    const srcDir = path.join(root, 'assets/icons/android', `mipmap-${d}`);
-    const dstDir = path.join(androidDir, 'app/src/main/res', `mipmap-${d}`);
-    if (fs.existsSync(srcDir)) {
-      for (const f of ['ic_launcher.png', 'ic_launcher_round.png', 'ic_launcher_foreground.png']) {
-        const s = path.join(srcDir, f);
-        if (fs.existsSync(s)) copyFile(s, path.join(dstDir, f));
-      }
+
+  // Remove any conflicting Capacitor default vector drawables or .webp launcher icons
+  const staleDrawables = [
+    path.join(resDir, 'drawable/ic_launcher_background.xml'),
+    path.join(resDir, 'drawable/ic_launcher_foreground.xml'),
+    path.join(resDir, 'drawable-v24/ic_launcher_foreground.xml'),
+    path.join(resDir, 'drawable-v24/ic_launcher_background.xml'),
+  ];
+  for (const stale of staleDrawables) {
+    if (fs.existsSync(stale)) {
+      fs.unlinkSync(stale);
+      console.log(`Removed conflicting default icon resource: ${path.relative(root, stale)}`);
     }
   }
-  const bgColorXml = path.join(androidDir, 'app/src/main/res/values/ic_launcher_background.xml');
+
+  for (const d of densities) {
+    const srcMip = path.join(root, 'assets/icons/android', `mipmap-${d}`);
+    const dstMip = path.join(resDir, `mipmap-${d}`);
+    ensureDir(dstMip);
+    // Delete any .webp launcher icons so AAPT2 never picks or collides with Capacitor defaults
+    for (const w of ['ic_launcher.webp', 'ic_launcher_round.webp', 'ic_launcher_foreground.webp']) {
+      const wp = path.join(dstMip, w);
+      if (fs.existsSync(wp)) fs.unlinkSync(wp);
+    }
+    if (fs.existsSync(srcMip)) {
+      for (const f of ['ic_launcher.png', 'ic_launcher_round.png', 'ic_launcher_foreground.png']) {
+        const s = path.join(srcMip, f);
+        if (fs.existsSync(s)) copyFile(s, path.join(dstMip, f));
+      }
+    }
+    // Monochrome status-bar notification icon (ic_stat_youmuslim.png)
+    const srcNotif = path.join(root, 'assets/icons/android', `drawable-${d}`, 'ic_stat_youmuslim.png');
+    if (fs.existsSync(srcNotif)) {
+      copyFile(srcNotif, path.join(resDir, `drawable-${d}`, 'ic_stat_youmuslim.png'));
+    }
+  }
+
+  // Write adaptive icon XML (Android 8+ / API 26+) explicitly referencing our PNG foreground & emerald background
+  const adaptiveXml =
+    '<?xml version="1.0" encoding="utf-8"?>\n' +
+    '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n' +
+    '    <background android:drawable="@color/ic_launcher_background" />\n' +
+    '    <foreground android:drawable="@mipmap/ic_launcher_foreground" />\n' +
+    '</adaptive-icon>\n';
+  const anydpiDir = path.join(resDir, 'mipmap-anydpi-v26');
+  ensureDir(anydpiDir);
+  fs.writeFileSync(path.join(anydpiDir, 'ic_launcher.xml'), adaptiveXml, 'utf8');
+  fs.writeFileSync(path.join(anydpiDir, 'ic_launcher_round.xml'), adaptiveXml, 'utf8');
+
+  // Ensure ic_launcher_background color is #0A3B2E without duplicate color conflicts
+  const colorsXmlPath = path.join(resDir, 'values/colors.xml');
+  if (fs.existsSync(colorsXmlPath)) {
+    let colorsXml = fs.readFileSync(colorsXmlPath, 'utf8');
+    if (colorsXml.includes('name="ic_launcher_background"')) {
+      colorsXml = colorsXml.replace(/<color\s+name="ic_launcher_background">[^<]*<\/color>\s*/g, '');
+      fs.writeFileSync(colorsXmlPath, colorsXml, 'utf8');
+    }
+  }
+  const bgColorXml = path.join(resDir, 'values/ic_launcher_background.xml');
   ensureDir(path.dirname(bgColorXml));
   fs.writeFileSync(
     bgColorXml,
     '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#0A3B2E</color>\n</resources>\n',
     'utf8'
   );
-  console.log('Installed custom You Muslim Android launcher icons.');
+
+  // Replace Capacitor default blue splash.png everywhere in res/drawable* with YouMuslim emerald splash
+  const splashSrc = path.join(root, 'assets/icons/android/splash.png');
+  if (fs.existsSync(splashSrc) && fs.existsSync(resDir)) {
+    for (const entry of fs.readdirSync(resDir)) {
+      if (entry === 'drawable' || entry.startsWith('drawable-')) {
+        const sp = path.join(resDir, entry, 'splash.png');
+        if (fs.existsSync(sp)) copyFile(splashSrc, sp);
+      }
+    }
+  }
+  console.log('Installed custom YouMuslim Android launcher icons, adaptive XML, notification icon & splash.');
 
   // 4. Merge AndroidManifest.additions.xml into AndroidManifest.xml
   const manifestPath = path.join(androidDir, 'app/src/main/AndroidManifest.xml');
@@ -77,12 +144,19 @@ function setupAndroid() {
     return nameMatch ? !manifest.includes(nameMatch[1]) : false;
   });
 
-  if (missingPerms.length > 0) {
+  const featMatches = additions.match(/<uses-feature\b[^>]*\/>/g) || [];
+  const missingFeats = featMatches.filter((tag) => {
+    const nameMatch = tag.match(/android:name="([^"]+)"/);
+    return nameMatch ? !manifest.includes(nameMatch[1]) : false;
+  });
+
+  const allManifestTags = [...missingPerms, ...missingFeats];
+  if (allManifestTags.length > 0) {
     manifest = manifest.replace(
       /<application\b/,
-      `    ${missingPerms.join('\n    ')}\n\n    <application`
+      `    ${allManifestTags.join('\n    ')}\n\n    <application`
     );
-    console.log(`Added ${missingPerms.length} permission(s) to AndroidManifest.xml`);
+    console.log(`Added ${allManifestTags.length} permission/feature tag(s) to AndroidManifest.xml`);
   }
 
   // Package visibility for the text-to-speech engine
@@ -94,15 +168,34 @@ function setupAndroid() {
     console.log('Added text-to-speech query to AndroidManifest.xml');
   }
 
+  // Ensure xmlns:tools is declared so manifest merger guards work cleanly
+  if (!manifest.includes('xmlns:tools=')) {
+    manifest = manifest.replace(
+      /<manifest\b([^>]*)>/,
+      '<manifest$1 xmlns:tools="http://schemas.android.com/tools">'
+    );
+  }
+
+  // Strip any leftover FOREGROUND_SERVICE, USE_EXACT_ALARM, or AdhanService from previous builds
+  manifest = manifest.replace(/\s*<uses-permission[^>]*FOREGROUND_SERVICE[^>]*\/>/g, '');
+  manifest = manifest.replace(/\s*<uses-permission[^>]*USE_EXACT_ALARM[^>]*\/>/g, '');
+  manifest = manifest.replace(/\s*<service[^>]*AdhanService[\s\S]*?(?:\/>|<\/service>)/g, '');
+
+  // Block any third-party library from merging restricted Play Console permissions
+  const blockedGuards = [
+    '<uses-permission android:name="android.permission.USE_EXACT_ALARM" tools:node="remove" />',
+    '<uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove" />',
+    '<uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" tools:node="remove" />',
+  ];
+  manifest = manifest.replace(
+    /<application\b/,
+    `    ${blockedGuards.join('\n    ')}\n\n    <application`
+  );
+
   const appBlockMatch = additions.match(/<application[^>]*>([\s\S]*?)<\/application>/);
   if (appBlockMatch) {
     const appAdditions = appBlockMatch[1];
     const blocks = [];
-
-    const serviceMatch = appAdditions.match(/<service\b[\s\S]*?(?:\/>|<\/service>)/);
-    if (serviceMatch && !manifest.includes('android:name=".AdhanService"')) {
-      blocks.push(serviceMatch[0].trim());
-    }
 
     const receiverMatch = appAdditions.match(/<receiver\b[\s\S]*?<\/receiver>/);
     if (receiverMatch && !manifest.includes('android:name=".BootReceiver"')) {
@@ -119,7 +212,21 @@ function setupAndroid() {
   }
 
   fs.writeFileSync(manifestPath, manifest, 'utf8');
-  console.log('Android native setup complete.');
+
+  // 5. Set Android release versionCode to 5 (versionName "1.0.4") so Play Console accepts the clean v10 bundle
+  const appGradlePath = path.join(androidDir, 'app/build.gradle');
+  if (fs.existsSync(appGradlePath)) {
+    let gradle = fs.readFileSync(appGradlePath, 'utf8');
+    const vcMatch = gradle.match(/\bversionCode\s+(\d+)/);
+    if (vcMatch && Number(vcMatch[1]) < 5) {
+      gradle = gradle.replace(/\bversionCode\s+\d+/, 'versionCode 5');
+      gradle = gradle.replace(/\bversionName\s+"[^"]*"/, 'versionName "1.0.4"');
+      fs.writeFileSync(appGradlePath, gradle, 'utf8');
+      console.log('Updated android/app/build.gradle to versionCode 5 (versionName "1.0.4").');
+    }
+  }
+
+  console.log('Android native setup complete (Google Play compliant — zero foreground service or USE_EXACT_ALARM permissions).');
 }
 
 function setupIos() {
@@ -128,15 +235,34 @@ function setupIos() {
     throw new Error('ios/App/App directory not found. Run "npx cap add ios" first.');
   }
 
-  // 1. Copy Swift observer and 20s Adhan CAF sound
+  // 1. Copy Swift observer and 15s Adhan CAF sound
   copyFile(
     path.join(root, 'src/native/ios/AdhanVolumeObserver.swift'),
     path.join(iosAppDir, 'AdhanVolumeObserver.swift')
   );
-  copyFile(
-    path.join(root, 'assets/adhan/adhan.caf'),
-    path.join(iosAppDir, 'adhan.caf')
-  );
+  const iosCafDest = path.join(iosAppDir, 'adhan.caf');
+  const trimmedMp3Src = path.join(root, 'assets/adhan/adhan.mp3');
+  let generatedCaf = false;
+  if (process.platform === 'darwin' && fs.existsSync(trimmedMp3Src)) {
+    try {
+      ensureDir(path.dirname(iosCafDest));
+      execFileSync('afconvert', ['-f', 'caff', '-d', 'LEI16@22050', '-c', '1', trimmedMp3Src, iosCafDest], {
+        stdio: 'pipe',
+      });
+      if (fs.existsSync(iosCafDest) && fs.statSync(iosCafDest).size > 100000) {
+        generatedCaf = true;
+        console.log('Generated 15s iOS adhan.caf from trimmed assets/adhan/adhan.mp3 via afconvert.');
+      }
+    } catch (_err) {
+      generatedCaf = false;
+    }
+  }
+  if (!generatedCaf) {
+    copyFile(
+      path.join(root, 'assets/adhan/adhan.caf'),
+      iosCafDest
+    );
+  }
 
   // 2. Install custom You Muslim iOS AppIcon
   const iosIconSrc = path.join(root, 'assets/icons/ios/AppIcon-512@2x.png');

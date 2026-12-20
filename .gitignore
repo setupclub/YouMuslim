@@ -1,0 +1,7 @@
+node_modules/
+/android/
+/ios/
+build-ts/
+build-artifacts/
+.DS_Store
+*.log

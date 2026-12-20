@@ -7,16 +7,16 @@ import androidx.core.view.WindowCompat
 import com.getcapacitor.BridgeActivity
 
 /**
- * You Muslim — MainActivity
+ * YouMuslim — MainActivity
+ * - Registers YmNativePlugin (native GPS, TTS, magnetic declination)
  * - Matches the app's Emerald status bar palette
- * - Hardware-key Adhan stop (Volume Up, Volume Down, Power) for both
- *   background AdhanService and foreground WebView playback
+ * - Hardware-key Adhan stop (Volume Up, Volume Down, Power) for foreground playback
  */
 class MainActivity : BridgeActivity() {
 
     @Suppress("DEPRECATION")
     override fun onCreate(savedInstanceState: Bundle?) {
-        // text-to-speech and compass correction used by the web app
+        // Native GPS, text-to-speech, and compass correction used by the web app
         registerPlugin(YmNativePlugin::class.java)
         super.onCreate(savedInstanceState)
 
@@ -37,14 +37,6 @@ class MainActivity : BridgeActivity() {
             KeyEvent.KEYCODE_POWER,
         )
         if (keyCode in stopKeys) {
-            if (AdhanService.isPlaying) {
-                AdhanService.stop(this)
-                bridge?.webView?.evaluateJavascript(
-                    "window.__youMuslimStopAdhan && window.__youMuslimStopAdhan()",
-                    null,
-                )
-                return true
-            }
             bridge?.webView?.evaluateJavascript(
                 "window.__youMuslimStopAdhan && window.__youMuslimStopAdhan()",
                 null,

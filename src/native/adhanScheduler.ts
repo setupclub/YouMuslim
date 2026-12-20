@@ -80,8 +80,9 @@ export async function scheduleAdhan(
       pending.push({
         id: notifId(day, prayer),
         title: `It's time for ${prayer}`,
-        body: `${prayer} — ${day.timings[prayer]} · You Muslim`,
-        // 'adhan' = res/raw/adhan.mp3 on Android, adhan.caf in the iOS bundle.
+        body: `${prayer} — ${day.timings[prayer]} · YouMuslim (15s Adhan)`,
+        channelId: 'ym_adhan_15s',
+        // 'adhan' = res/raw/adhan.mp3 (trimmed 15s) on Android, adhan.caf (15s) on iOS.
         sound: 'adhan',
         schedule: { at, allowWhileIdle: true }, // exact-alarm path on Android
         extra: { prayer, kind: 'adhan' },

@@ -353,3 +353,18 @@ h1, h2, h3 {
 .bg-\[\#04150e\]\/40{background-color:rgba(4,21,14,.4)}
 .text-\[12px\]{font-size:12px}
 .text-\[18px\]{font-size:18px}
+
+/* ===== YM v14: Copy Buttons & Offline Quran Banner ===== */
+.ym-copy-btn{border-color:color-mix(in srgb,var(--gold) 45%,var(--border))}
+.ym-copy-ok{background:var(--accent)!important;border-color:var(--accent)!important;color:#f7f2e7!important}
+.ym-copy-pill{display:inline-flex;align-items:center;gap:.3rem;padding:.24rem .6rem;border-radius:999px;border:1px solid var(--border);background:var(--surface-alt);color:var(--text);font-size:11px;font-weight:700}
+.ym-offline-bar{display:flex;align-items:center;gap:.65rem;padding:.65rem .9rem;border-radius:16px;border:1px solid var(--border);background:var(--surface)}
+.ym-offline-ready{border-color:color-mix(in srgb,var(--gold) 50%,var(--border));background:var(--accent-soft);color:var(--accent)}
+.ym-offline-dot{width:8px;height:8px;flex-shrink:0;border-radius:999px;background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+
+/* ===== YM v15: High-Contrast Hero Card Readability ===== */
+.ym-hero-scrim{background:linear-gradient(180deg,rgba(3,20,14,.76) 0%,rgba(5,32,24,.72) 44%,rgba(3,20,14,.94) 100%)!important}
+.ym-hero-box{background:rgba(4,21,14,.72);border:1px solid rgba(255,255,255,.22);box-shadow:0 4px 14px rgba(0,0,0,.28)}
+.ym-hero-pill{background:rgba(4,21,14,.76);border:1px solid rgba(255,255,255,.24);box-shadow:0 3px 10px rgba(0,0,0,.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.ym-hero-shadow{text-shadow:0 2px 12px rgba(2,12,8,.95),0 1px 3px rgba(2,12,8,.95)}
+.ym-hero-track{background:rgba(4,21,14,.68);border:1px solid rgba(255,255,255,.16)}

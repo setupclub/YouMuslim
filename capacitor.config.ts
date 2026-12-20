@@ -18,7 +18,7 @@ const config: CapacitorConfig = {
   plugins: {
     Geolocation: {},
     LocalNotifications: {
-      smallIcon: 'ic_stat_icon_config_sample',
+      smallIcon: 'ic_stat_youmuslim',
       iconColor: '#0A3B2E',
     },
   },

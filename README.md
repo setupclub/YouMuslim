@@ -1,4 +1,4 @@
-# You Muslim — FINAL package: Android (Google) + Huawei (AppGallery) + iOS
+# YouMuslim — FINAL package: Android (Google Play) + iOS
 
 > **v13:** admin login, Donate box and daily verse are explained in **ADMIN-GUIDE.md** (it replaces any older admin-login notes below).
 
@@ -12,7 +12,7 @@ web preview cannot do: exact GPS, background Adhan alarms, and
 hardware-key stop.
 
 - **App name:** You Muslim
-- **App ID / package name:** `com.youmuslim.app` (same on Google, Huawei, iOS)
+- **App ID / package name:** `com.youmuslim.app` (same on Android & iOS)
 - **Capacitor:** 9.x (versions pinned in `package.json`, checked against npm on 2026-12-08)
 - **Web build inside:** the latest live preview build, **v12** (exported 2026-12-08)
 
@@ -22,13 +22,10 @@ hardware-key stop.
 
 | Platform | Build | Output | Publish to | Needs |
 |---|---|---|---|---|
-| Android (Google) | `./gradlew assembleGoogleDebug` / `bundleGoogleRelease` | Debug APK (installs directly on a phone) + signed release AAB | Google Play Console | Android Studio (SDK + JDK bundled) |
-| Huawei | `./gradlew assembleHuaweiRelease` / `bundleHuaweiRelease` (the `huawei` product flavor — see `huawei/`) | Release APK / AAB | **AppGallery Connect** | Android Studio + a Huawei developer account + your real `agconnect-services.json` (see `huawei/README-HUAWEI.md`) |
+| Android (Google) | `./gradlew assembleDebug` / `bundleRelease` | Debug APK (installs directly on a phone) + signed release AAB | Google Play Console | Android Studio (SDK + JDK bundled) |
 | iOS | Xcode → Product → Archive | Archive → TestFlight / App Store build | App Store Connect | **A Mac with Xcode** + a **paid Apple Developer account** |
 
-Google and Huawei are two flavors of the *same* Android project
-(dimension `"store"`, defined in `huawei/build-flavors.gradle`); iOS is
-the Capacitor iOS platform of the same project.
+Android and iOS are built from the same Capacitor project.
 
 ---
 
@@ -37,8 +34,7 @@ the Capacitor iOS platform of the same project.
 | Need | For |
 |---|---|
 | Node.js 20+ and npm | everything |
-| Android Studio (with Android SDK + a JDK — both bundled with Studio) | Android (Google) and Huawei builds |
-| Huawei developer account | AppGallery Connect (Huawei build) |
+| Android Studio (with Android SDK + a JDK — both bundled with Studio) | Android builds |
 | A Mac with Xcode | iOS build — **iOS cannot be built on Windows/Linux** |
 | Apple Developer account (paid, for TestFlight / App Store) | iOS distribution |
 | Google Play Console account | Play Store distribution (optional for APK testing) |
@@ -112,10 +108,6 @@ Then merge the native snippets in `src/native/`:
 - **Adhan sound (Android):** copy `assets/adhan/adhan.mp3` (already in
   this package) to `android/app/src/main/res/raw/adhan.mp3` — see
   `assets/adhan/PLACE_ADHAN_FILE_HERE.md`.
-- **Store flavors (Google + Huawei):** merge `huawei/build-flavors.gradle`
-  into the generated Gradle files (Huawei Maven repo, AGConnect
-  classpath, `google` / `huawei` product flavors). Details in
-  `huawei/README-HUAWEI.md`.
 - **iOS Info.plist:** add the keys from
   `src/native/ios/Info.plist.additions.plist` (location + motion usage
   descriptions) to `ios/App/App/Info.plist`.
@@ -131,45 +123,20 @@ Debug APK (install directly on a phone for testing):
 ```
 npx cap sync android
 npx cap open android      # in Android Studio: Run ▶, or:
-cd android && ./gradlew assembleGoogleDebug
-# APK: android/app/build/outputs/apk/debug/ (google flavor folder)
+cd android && ./gradlew assembleDebug
+# APK: android/app/build/outputs/apk/debug/
 ```
-
-(With the flavors merged, plain `./gradlew assembleDebug` also works and
-builds every flavor's debug APK.)
 
 Release AAB for the Play Store:
 
 1. In Android Studio: **Build → Generate Signed App Bundle / APK →
    Android App Bundle**, create / select your keystore, choose the
-   `google` release variant — or CLI: `cd android && ./gradlew bundleGoogleRelease`
+   `release` variant — or CLI: `cd android && ./gradlew bundleRelease`
    after configuring signing in `android/app/build.gradle`.
 2. Upload the `.aab` from `android/app/build/outputs/bundle/` to Play
    Console. Keep the keystore file safe — losing it blocks updates.
 
-## 5. Build — Huawei (AppGallery)
-
-Full instructions: **`huawei/README-HUAWEI.md`**. In short:
-
-1. Create the app in **AppGallery Connect** with package name
-   `com.youmuslim.app`; download the **real** `agconnect-services.json`
-   from your own account into `android/app/` (this package ships only a
-   template: `huawei/agconnect-services.json.placeholder`).
-2. Merge `huawei/build-flavors.gradle` (Huawei Maven repo
-   `https://developer.huawei.com/repo/`, AGConnect plugin, flavors).
-3. Build and sign with the **same keystore** as the Google build:
-   `cd android && ./gradlew assembleHuaweiRelease` (APK) or
-   `./gradlew bundleHuaweiRelease` (AAB).
-4. Upload to AppGallery Connect and submit for review, with the
-   permission justifications listed in `huawei/README-HUAWEI.md`.
-
-The app does **not** depend on Google Play Services: GPS uses the
-standard Android location APIs via Capacitor Geolocation, and the Adhan
-uses local notifications/alarms + a foreground service. The app uses
-**no push notifications today**; if push is added later, the Huawei
-flavor must use **Huawei Push Kit (HMS)** instead of FCM.
-
-## 6. Build — iOS (Mac required)
+## 5. Build — iOS (Mac required)
 
 ```
 npx cap sync ios
@@ -182,7 +149,7 @@ connect a real iPhone to test GPS / compass / Adhan, then
 Submit for review in App Store Connect. The location and motion usage
 strings from step 3 are what the reviewer (and the user prompt) will see.
 
-## 7. How each user requirement is implemented
+## 6. How each user requirement is implemented
 
 | Requirement | Where |
 |---|---|
@@ -199,9 +166,8 @@ strings from step 3 are what the reviewer (and the user prompt) will see.
 | **Prayer Guide in 7 languages** (English default; Bangla, Arabic, Hindi, Urdu, Indonesian, Malay fully translated) | Web build (in `dist/`); follows the Settings language |
 | **Play voice tab** in the bottom bar — reads prayer times, Verse/Dua of the Day and the Prayer Guide aloud in the user's language | Web build (in `dist/`); uses the device text-to-speech engine (Web Speech API in the webview) |
 | Arabic text shown as **Arabic → উচ্চারণ (Bangla-script pronunciation) → অর্থ (Bangla meaning) → English / selected-language meaning** in Surah, Para, Duas, Tasbih, Prayer Guide, Verse of the Day, 99 Names | Web build (in `dist/`) |
-| **Huawei / AppGallery build** with no Google-services dependency | `huawei/` folder: `README-HUAWEI.md` (AppGallery Connect steps, GMS-dependency check, Push Kit note, review notes), `build-flavors.gradle` (`google`/`huawei` flavors), `agconnect-services.json.placeholder` (template only — real file comes from your AppGallery Connect account) |
 
-## 8. Honest platform limits
+## 7. Honest platform limits
 
 - **iOS power button:** iOS exposes **no** power/side-button event to apps.
   The iOS stop is a volume-press approximation (`AdhanVolumeObserver.swift`
@@ -215,19 +181,13 @@ strings from step 3 are what the reviewer (and the user prompt) will see.
 - **Android exact alarms:** Android 12+ needs the exact-alarm permission
   (declared in the manifest snippet); on Android 14+ `USE_EXACT_ALARM` is
   policy-restricted on Play — prayer/Adhan apps are an accepted use case,
-  but declare it in Play Console (and likewise justify permissions to
-  AppGallery review — see `huawei/README-HUAWEI.md`).
-- **Huawei variant:** the `huawei` flavor was **not compiled or tested**
-  in the environment that assembled this package (no Android SDK there).
-  HMS-specific behaviour (GPS, exact alarms under Huawei's battery
-  manager, Adhan playback) must be tested on a **real Huawei device
-  without Google services** before publishing to AppGallery.
+  but declare it in Play Console.
 - **Compass:** Qibla heading needs a real device with a magnetometer;
   emulators and desktop browsers cannot test the turning line.
 - **Not yet done anywhere:** compiling, signing and store submission —
   those need Android Studio, a Mac + Xcode, and the store accounts (step 1).
 
-## 9. Project layout
+## 8. Project layout
 
 ```
 package.json               Capacitor 9.x deps (core, cli, android, ios,
@@ -252,13 +212,6 @@ src/native/
   ios/
     Info.plist.additions.plist      location + motion usage descriptions
     AdhanVolumeObserver.swift       volume-press stop (iOS approximation)
-huawei/
-  README-HUAWEI.md                  AppGallery guide: no-GMS check, AGConnect
-                                    setup, flavor build, signing, review notes
-  build-flavors.gradle              google / huawei product flavors + Huawei
-                                    Maven repo + AGConnect plugin snippet
-  agconnect-services.json.placeholder   TEMPLATE only — download the real file
-                                    from your own AppGallery Connect account
-assets/adhan/adhan.mp3         full Adhan recording (also in dist/assets/)
-assets/adhan/adhan.caf         same recording trimmed to exactly 20 s (iOS)
+assets/adhan/adhan.mp3         trimmed 15 s Adhan recording (also in dist/assets/)
+assets/adhan/adhan.caf         trimmed 15 s Adhan recording (iOS)
 ```

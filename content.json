@@ -1,0 +1,23 @@
+{
+  "overrides": {
+    "bannerEnabled": false,
+    "bannerTitle": "",
+    "bannerBody": "",
+    "customVerseEnabled": false,
+    "verseArabic": "",
+    "versePronBn": "",
+    "verseMeaningBn": "",
+    "verseMeaningEn": "",
+    "verseRef": "",
+    "offsets": {
+      "Fajr": 0,
+      "Dhuhr": 0,
+      "Asr": 0,
+      "Maghrib": 0,
+      "Isha": 0
+    },
+    "customFooter": ""
+  },
+  "posts": [],
+  "updatedAt": ""
+}

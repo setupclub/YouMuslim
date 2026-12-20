@@ -3,14 +3,15 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "YouMuslim \u2014 Prayer Times, 15s Auto Adhan, Qibla, Quran, Duas, Prayer Guide & Ramadan Calendar (Android, Huawei & iOS)",
+  "description": "YouMuslim — Prayer Times, 15s Auto Adhan, Qibla, Quran, Duas, Prayer Guide & Ramadan Calendar (Android & iOS)",
   "scripts": {
     "build": "echo 'Web build is already compiled inside dist/'",
-    "setup:android": "npx cap add android && node scripts/setup-native.mjs android && npx cap sync android",
-    "setup:ios": "npx cap add ios && node scripts/setup-native.mjs ios && npx cap sync ios",
+    "setup:android": "node scripts/download-offline-quran.mjs && npx cap add android && node scripts/setup-native.mjs android && npx cap sync android",
+    "setup:ios": "node scripts/download-offline-quran.mjs && npx cap add ios && node scripts/setup-native.mjs ios && npx cap sync ios",
     "cap:sync": "npx cap sync",
     "cap:android": "npx cap open android",
-    "cap:ios": "npx cap open ios"
+    "cap:ios": "npx cap open ios",
+    "download:quran": "node scripts/download-offline-quran.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^9.1.1",
